@@ -488,6 +488,25 @@ grid-column:span 2;
 }
 
 </style>
+
+<style>
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none;-webkit-user-drag:none}
+</style>
+<script>
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('paste',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ const k=e.key.toUpperCase();
+ if(k==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(k))||(e.ctrlKey&&['U','S','A','C','P'].includes(k))){
+  e.preventDefault();e.stopPropagation();
+ }
+});
+</script>
+
 </head>
 
 <body>
