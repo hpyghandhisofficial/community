@@ -1,1658 +1,394 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>
-Hpy Ghandhis Community
-</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="Hpy Ghandhis — personal links and information.">
+<title>Hpy Ghandhis | Official Bio Link</title>
+<link rel="preconnect" href="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://css2?family=DM+Sans:wght@400;500;600;700&family=Playwrite+AU+QLD:wght@400;500&display=swap" rel="stylesheet">
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
-}
-
-html,
-body{
-width:100%;
-overflow-x:hidden;
-}
-
-body{
-
-min-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-padding:12px;
-
-background:
-radial-gradient(circle at top left,#00c3ff55,transparent 35%),
-radial-gradient(circle at bottom right,#0099ff44,transparent 35%),
-#050816;
-
-color:white;
-
-}
-
-.container{
-width:100%;
-max-width:700px;
-margin:auto;
-}
-
-.card{
-
-width:100%;
-
-background:
-rgba(255,255,255,.08);
-
-backdrop-filter:
-blur(25px);
-
--webkit-backdrop-filter:
-blur(25px);
-
-border:
-1px solid rgba(255,255,255,.1);
-
-border-radius:30px;
-
-padding:20px;
-
-overflow:hidden;
-
-text-align:center;
-
-box-shadow:
-0 0 30px rgba(0,180,255,.15);
-
-}
-
-.avatar{
-font-size:70px;
-}
-
-.title{
-
-font-size:2rem;
-
-font-weight:800;
-
-margin-top:10px;
-
-line-height:1.15;
-
-}
-
-.welcome{
-
-margin-top:18px;
-
-font-size:1.4rem;
-
-font-weight:800;
-
-line-height:1.3;
-
-}
-
-.bio{
-
-margin-top:10px;
-
-line-height:1.8;
-
-color:#d7f4ff;
-
-font-size:1rem;
-
-}
-
-.join-btn{
-
-width:100%;
-
-margin-top:20px;
-
-padding:18px;
-
-border:none;
-
-border-radius:20px;
-
-background:#09111f;
-
-color:white;
-
-cursor:pointer;
-
-font-size:1rem;
-
-font-weight:700;
-
-position:relative;
-
-overflow:hidden;
-
-z-index:1;
-
-}
-
-.join-btn::before{
-
-content:'';
-
-position:absolute;
-
-inset:-2px;
-
-border-radius:22px;
-
-z-index:-1;
-
-background:
-linear-gradient(
-90deg,
-#00ffff,
-#00aaff,
-#58dfff,
-#00ffff
-);
-
-background-size:300%;
-
-animation:borderMove 4s linear infinite;
-
-}
-
-@keyframes borderMove{
-
-100%{
-background-position:300%;
-}
-
-}
-
-.divider{
-
-height:1px;
-
-margin:22px 0;
-
-background:
-rgba(255,255,255,.1);
-
-}
-
-.stats{
-
-display:grid;
-
-grid-template-columns:
-repeat(2,1fr);
-
-gap:10px;
-
-}
-
-.box{
-
-background:
-rgba(255,255,255,.06);
-
-padding:16px;
-
-border-radius:18px;
-
-}
-
-.number{
-
-font-size:1.8rem;
-
-font-weight:800;
-
-}
-
-.number.is-offline{
-  font-size:1.05rem;
-  letter-spacing:.08em;
-  color:#ff8585;
-}
-
-.dot.is-offline{
-  background:#ff6262;
-  box-shadow:0 0 10px #ff6262, 0 0 20px #ff6262;
-  animation:none;
-}
-
-.dot{
-
-width:12px;
-height:12px;
-
-display:inline-block;
-
-border-radius:50%;
-
-background:#00ff66;
-
-box-shadow:
-0 0 10px #00ff66,
-0 0 20px #00ff66;
-
-animation:blink 1.2s infinite;
-
-}
-
-@keyframes blink{
-
-50%{
-opacity:.35;
-transform:scale(.8);
-}
-
-}
-
-.info-grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(2,1fr);
-
-gap:10px;
-
-margin-top:15px;
-
-}
-
-.info{
-
-background:
-rgba(255,255,255,.06);
-
-padding:16px;
-
-border-radius:18px;
-
-line-height:1.4;
-
-}
-
-.rank-card{
-
-grid-column:span 2;
-
-}
-
-.status{
-
-color:#6dff90;
-
-font-weight:bold;
-
-animation:pulse 1.5s infinite;
-
-}
-
-@keyframes pulse{
-
-50%{
-opacity:.45;
-}
-
-}
-
-.footer{
-
-margin-top:20px;
-
-font-size:.9rem;
-
-opacity:.8;
-
-}
-/* Secured by Hpy Ghandhis Community */
-
-.modal{
-
-display:none;
-
-position:fixed;
-
-top:0;
-left:0;
-
-width:100%;
-height:100%;
-
-background:
-rgba(0,0,0,.82);
-
-justify-content:center;
-align-items:center;
-
-padding:20px;
-
-z-index:9999;
-
-}
-
-.modal-box{
-
-width:100%;
-
-max-width:360px;
-
-background:
-rgba(16,24,40,.95);
-
-padding:25px;
-
-border-radius:24px;
-
-text-align:center;
-
-border:
-1px solid rgba(255,255,255,.08);
-
-}
-
-.lock{
-
-font-size:60px;
-
-margin-bottom:10px;
-
-}
-
-.reject{
-
-margin:10px 0;
-
-font-weight:800;
-
-color:#ff7272;
-
-}
-
-.buttons{
-
-display:flex;
-
-gap:10px;
-
-margin-top:15px;
-
-}
-
-.buttons button{
-
-flex:1;
-
-padding:12px;
-
-border:none;
-
-border-radius:10px;
-
-cursor:pointer;
-
-font-size:15px;
-
-}
-
-.ok{
-
-background:#00aaff;
-
-color:white;
-
-}
-
-.cancel{
-
-background:#222;
-
-color:white;
-
-}
-
-.meme{
-
-margin-top:12px;
-
-min-height:24px;
-
-font-weight:bold;
-
-color:#ffd36a;
-
-}
-
+:root{color-scheme:dark;--bg:#090b16;--glass:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--muted:#a5a9bd;--white:#f6f7ff;--blue:#5b8dff;--violet:#a78bfa;--script:"Playwrite AU QLD","Segoe Script",cursive;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--white);background:radial-gradient(ellipse at 16% 8%,rgba(79,100,190,.22),transparent 35%),radial-gradient(ellipse at 85% 25%,rgba(126,74,178,.18),transparent 32%),linear-gradient(145deg,#0b0e1b,#111426 55%,#090b15);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;z-index:-1}
+body:before{background:#456cff;top:45%;left:-220px}body:after{background:#9b65e8;right:-220px;top:8%}
+button,a{font:inherit}
+.page{width:min(100% - 32px,560px);margin:0 auto;padding:54px 0 28px}
+.profile{text-align:center}
+.avatar{width:94px;height:94px;margin:0 auto 19px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 45px rgba(0,0,0,.28),0 0 34px rgba(91,141,255,.2),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.name-row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+h1{font:500 clamp(27px,6vw,38px)/1.15 var(--script);position:relative;top:-1px;margin:0;letter-spacing:-1.4px;text-shadow:0 3px 24px rgba(145,157,255,.2)}
+.verified{position:relative;top:2px;width:23px;height:23px;flex:none;filter:drop-shadow(0 2px 7px rgba(224,174,65,.38));vertical-align:middle}
+.counts{display:flex;justify-content:center;align-items:center;gap:21px;margin:14px 0 25px;color:var(--muted);font-size:13px}
+.counts strong{color:#f4f5ff;font-size:15px;font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
+.count-divider{height:23px;width:1px;background:rgba(255,255,255,.18)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.045);box-shadow:0 15px 40px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.tab{position:relative;min-width:0;border:0;border-radius:12px;padding:12px 4px;color:#aeb3c9;background:transparent;font-size:clamp(10px,2.6vw,12px);font-weight:600;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.tab[aria-selected=true]{color:#fff;background:linear-gradient(135deg,rgba(91,141,255,.28),rgba(167,139,250,.17));box-shadow:inset 0 0 0 1px rgba(165,184,255,.2),0 0 22px rgba(91,141,255,.12)}
+.rule{height:1px;margin:25px 2px 20px;background:linear-gradient(90deg,transparent,rgba(183,195,255,.24),rgba(160,140,255,.3),transparent)}
+.panel{display:none;animation:appear .35s ease both}.panel.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.links{display:grid;gap:11px}
+.social{--glow:91,141,255;position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:61px;padding:12px 17px;border:1px solid rgba(255,255,255,.13);border-radius:17px;text-decoration:none;color:#f4f5ff;background:linear-gradient(115deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:0 9px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.social:before{content:"";position:absolute;z-index:-1;inset:-1px;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(var(--glow),.23),transparent 48%);opacity:0;transition:opacity .3s}
+.social:after{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:28%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);transition:left .55s ease}
+.social:hover{transform:translateY(-2px);border-color:rgba(173,190,255,.3);box-shadow:0 14px 30px rgba(0,0,0,.24),0 0 22px rgba(91,141,255,.1),inset 0 1px rgba(255,255,255,.14)}
+.social:hover:before,.social:active:before{opacity:1}.social:hover:after{left:115%}
+.social:active{transform:scale(.985);box-shadow:0 0 0 1px rgba(139,170,255,.25),0 0 27px rgba(91,141,255,.22)}
+.social.primary{border-color:rgba(111,153,255,.34);background:linear-gradient(110deg,rgba(73,116,230,.2),rgba(255,255,255,.045));box-shadow:0 12px 32px rgba(35,67,153,.18),inset 0 1px rgba(255,255,255,.16)}
+.social-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;color:#e9edff}
+.social-icon svg{width:23px;height:23px;display:block}
+.social-label{font-size:14px;font-weight:600;letter-spacing:.1px}
+.arrow{margin-left:auto;color:#9ca6c7;font-size:19px;transition:transform .2s}.social:hover .arrow{transform:translateX(3px);color:#fff}
+.empty{padding:30px 22px;text-align:center;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
+.empty-icon{font-size:25px;margin-bottom:10px}.empty h2{font:500 22px var(--script);margin:0 0 8px}.empty p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.info-card{padding:23px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05);box-shadow:0 14px 34px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
+.info-card h2{font:500 22px var(--script);margin:0 0 12px}.info-card p{margin:0;color:#c0c4d5;font-size:14px;line-height:1.85}
+footer{margin-top:29px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);text-align:center;color:#858ba4;font:400 13px var(--script)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(20,24,43,.88);color:#f5f6ff;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(18px);transition:.25s;z-index:5;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:390px){.page{width:min(100% - 24px,560px);padding-top:38px}.tabs{gap:2px;padding:4px}.tab{padding:11px 2px}.social{min-height:58px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Secured by Hpy Ghandhis Community */
-.download-toast{
-  position:fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left:50%;
-  width:min( calc(100% - 28px), 410px );
-  padding:14px 16px;
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  background:rgba(28,30,36,.88);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:22px;
-  box-shadow:0 12px 38px rgba(0,0,0,.38);
-  -webkit-backdrop-filter:blur(24px) saturate(1.5);
-  backdrop-filter:blur(24px) saturate(1.5);
-  z-index:10000;
-  pointer-events:none;
-  opacity:0;
-  pointer-events:none;
-  transform:translate(-50%,-145%);
-  transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .35s ease;
+body, body *:not(input):not(textarea):not([contenteditable="true"]) {
+  -webkit-user-select: none;
+  user-select: none;
 }
-.download-toast.show{
-  opacity:1;
-  transform:translate(-50%,0);
+img, svg { -webkit-user-drag: none; user-drag: none; }
+.security-overlay {
+  position: fixed; inset: 0; z-index: 99999; display: none;
+  align-items: center; justify-content: center; padding: 22px;
+  background: rgba(5,7,17,.72); backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
-.toast-icon{
-  width:40px;
-  height:40px;
-  flex:0 0 40px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  background:linear-gradient(145deg,#363b49,#171b25);
+.security-overlay.visible { display: flex; }
+.security-dialog {
+  width: min(100%, 390px); padding: 26px 23px; text-align: center;
+  border: 1px solid rgba(155,180,255,.28); border-radius: 22px;
+  background: linear-gradient(145deg,rgba(34,42,72,.96),rgba(15,18,34,.96));
+  box-shadow: 0 24px 80px rgba(0,0,0,.48),0 0 34px rgba(91,141,255,.15);
 }
-.toast-copy{min-width:0;flex:1;text-align:left}
-.toast-topline{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:4px;
-  font-size:12px;
-  color:#c7cbd4;
-  font-weight:700;
-  letter-spacing:.02em;
-}
-.toast-time{font-size:11px;color:#aeb4c0;font-weight:500}
-.toast-title{font-size:14px;font-weight:800;line-height:1.3}
-.toast-message{font-size:13px;line-height:1.45;color:#e2e5eb;margin-top:3px}
-@media(max-width:600px){
-  .download-toast{top:max(10px,env(safe-area-inset-top));padding:12px 14px;border-radius:19px}
-  .toast-title{font-size:13px}
-  .toast-message{font-size:12px}
-}
-
-/* Secured by Hpy Ghandhis Community */
-
-@media(max-width:600px){
-
-body{
-padding:10px;
-}
-
-.card{
-padding:16px;
-border-radius:22px;
-}
-
-.avatar{
-font-size:60px;
-}
-
-.title{
-font-size:1.8rem;
-}
-
-.welcome{
-font-size:1.15rem;
-}
-
-.bio{
-font-size:.95rem;
-line-height:1.6;
-}
-
-.number{
-font-size:1.35rem;
-}
-
-.box,
-.info{
-padding:14px;
-}
-
-.join-btn{
-padding:16px;
-font-size:.95rem;
-}
-
-.stats,
-.info-grid{
-gap:8px;
-}
-
-.rank-card{
-grid-column:span 2;
-}
-
+.security-symbol { font-size: 30px; margin-bottom: 12px; }
+.security-dialog h2 { margin: 0 0 10px; font: 500 22px var(--script); }
+.security-dialog p { margin: 0; color: #c0c6dc; font: 13px/1.7 var(--sans); }
+.security-close {
+  margin-top: 19px; padding: 10px 19px; border: 1px solid rgba(174,194,255,.3);
+  border-radius: 12px; color: white; font-weight: 600; cursor: pointer;
+  background: linear-gradient(120deg,rgba(79,123,235,.35),rgba(153,119,230,.22));
 }
 
 </style>
-
-<style>
-*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-img{pointer-events:none;-webkit-user-drag:none}
-</style>
-<script>
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('dragstart',e=>e.preventDefault());
-document.addEventListener('copy',e=>e.preventDefault());
-document.addEventListener('cut',e=>e.preventDefault());
-document.addEventListener('paste',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{
- const k=e.key.toUpperCase();
- if(k==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(k))||(e.ctrlKey&&['U','S','A','C','P'].includes(k))){
-  e.preventDefault();e.stopPropagation();
- }
-});
-</script>
-
 </head>
-
 <body>
-
-<div class="download-toast" id="downloadToast" role="status" aria-live="polite">
-  <div class="toast-icon">📸</div>
-  <div class="toast-copy">
-    <div class="toast-topline">
-      <span>HPY GHANDHIS COMMUNITY</span>
-      <span class="toast-time">now</span>
+<main class="page">
+  <header class="profile">
+    <div class="avatar" aria-label="Foto profil emoji sunglasses">😎</div>
+    <div class="name-row">
+      <h1>Hpy Ghandhis</h1>
+      <svg class="verified" viewBox="0 0 28 28" aria-label="Gold verified badge" role="img" title="Verified">
+        <defs>
+          <linearGradient id="goldBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".42" stop-color="#e7bd58"/><stop offset="1" stop-color="#a96d16"/></linearGradient>
+        </defs>
+        <path d="M14 1.2 17.1 3l3.6-.2 1.7 3.1 3.1 1.7-.2 3.6 1.8 2.8-1.8 3.1.2 3.6-3.1 1.7-1.7 3.1-3.6-.2L14 27l-3.1-1.8-3.6.2-1.7-3.1-3.1-1.7.2-3.6L.9 14l1.8-3.1-.2-3.6 3.1-1.7 1.7-3.1 3.6.2L14 1.2Z" fill="url(#goldBadge)" stroke="#f8df98" stroke-width=".7" stroke-linejoin="round"/>
+        <path d="M14 4.1 16.5 5.5l2.9-.1 1.3 2.5 2.5 1.3-.1 2.9 1.4 1.9-1.4 2.5.1 2.9-2.5 1.3-1.3 2.5-2.9-.1L14 24.5l-2.5-1.4-2.9.1-1.3-2.5-2.5-1.3.1-2.9L3.5 14l1.4-2.5-.1-2.9 2.5-1.3 1.3-2.5 2.9.1L14 4.1Z" fill="none" stroke="#fff2c5" stroke-opacity=".7" stroke-width=".65"/>
+        <path d="m8.8 14.1 3.2 3.1 7.1-7.2" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
-    <div class="toast-title">Caught You Checking We Out 👀</div>
-    <div class="toast-message">Bro Really Downloaded It? 💀 You’ve Been Found Out. 📸 You Are Now Officially Part Of This Community’s Story The Curious Part 😂</div>
+    <div class="counts" aria-label="Followers and following">
+      <span><strong id="followers">100,000</strong> Followers</span>
+      <span class="count-divider"></span>
+      <span><strong>1</strong> Following</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Website categories">
+    <button class="tab" role="tab" aria-selected="true" data-tab="links">Links</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="product">Product</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="merchandise">Merchandise</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="information">Information</button>
+  </nav>
+  <div class="rule"></div>
+
+  <section class="panel active" id="links" role="tabpanel">
+    <div class="links" id="socialLinks"></div>
+  </section>
+  <section class="panel" id="product" role="tabpanel">
+    <div class="empty"><div class="empty-icon">✧</div><h2>Coming Soon</h2><p>Produk Pilihan Hpy Ghandhis Akan Di Tampilkan Di Sini</p></div>
+  </section>
+  <section class="panel" id="merchandise" role="tabpanel">
+    <div class="empty"><div class="empty-icon">◇</div><h2>Merchandise Soon</h2><p>Merchandise Resmi Hpy Ghandhis Akan Hadir Di Sini</p></div>
+  </section>
+  <section class="panel" id="information" role="tabpanel">
+    <div class="info-card"><h2>About Hpy Ghandhis</h2><p>Selamat Datang Di Halaman Resmi Hpy Ghandhis Dan Temukan Berbagai Tautan,Komonitas Dan Informasi Melalui Halaman Resmi Ini Dan Kami Ucapkan Selamat Datang Buat Kamu Tersayang 😘</p></div>
+  </section>
+
+  <footer>© Hpy Ghandhis</footer>
+</main>
+
+<div class="security-overlay" id="securityOverlay" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
+  <div class="security-dialog">
+    <div class="security-symbol">🔐</div>
+    <h2 id="securityTitle">Security Notice</h2>
+    <p id="securityMessage">Beberapa fitur inspeksi dibatasi untuk menjaga pengalaman website Hpy Ghandhis.</p>
+    <button class="security-close" id="securityClose" type="button">Saya Mengerti</button>
   </div>
 </div>
 
-<div class="container">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="card">
-
-<div class="avatar">
-😎
-</div>
-
-<div class="title">
-Hpy Ghandhis Community
-</div>
-
-<div class="welcome">
-👊 Welcome Bro And Bestie 😎
-</div>
-
-<div class="bio">
-😎 Welcome To The Community
-<br>
-Most Handsome And Beautiful 😎
-</div>
-
-<button
-class="join-btn"
-onclick="openModal()">
-
-Join To Community Besties
-
-</button>
-
-<div class="divider"></div>
-
-<div class="stats">
-
-<div class="box">
-
-<div
-id="members"
-class="number">
-
-1,000,000
-
-</div>
-
-<div>
-👥 Members
-</div>
-
-</div>
-
-<div class="box">
-
-<div
-id="online"
-class="number">
-
-100,000
-
-</div>
-
-<div>
-
-<span class="dot"></span>
-
-Online
-
-</div>
-
-</div>
-
-</div>
-
-<div class="info-grid">
-
-<div class="info">
-
-<b>📈 Community Status</b>
-
-<div
-id="status"
-class="status">
-
-Very Active
-
-</div>
-
-</div>
-
-<div class="info">
-
-<b>🔥 Peak Today</b>
-
-<div id="peak">
-
-58,214
-
-</div>
-
-</div>
-
-<div class="info">
-
-<b>📅 Established</b>
-
-<div>
-2026
-</div>
-
-</div>
-
-<div class="info">
-
-<b>👀 Visitors</b>
-
-<div id="visitors">
-
-12,847
-
-</div>
-
-</div>
-
-<div class="info rank-card">
-
-<b>🏆 Community Rank</b>
-
-<div>
-#1 Community
-</div>
-
-</div>
-
-</div>
-
-<div class="footer">
-
-© Hpy Ghandhis Community
-
-</div>
-
-</div>
-
-</div>
-
-<div
-class="modal"
-id="modal">
-
-<div class="modal-box">
-
-<div class="lock">
-🔒
-</div>
-
-<h2>
-Hpy Ghandhis Community
-</h2>
-
-<div class="reject">
-
-🚫 YOU ARE REJECTED 🚫
-
-</div>
-
-<p>
-
-Server Locked By
-<br>
-Admins And Moderators
-
-</p>
-
-<div class="buttons">
-
-<button
-class="ok"
-onclick="closeModal()">
-
-OK
-
-</button>
-
-<button
-class="cancel"
-onclick="showMeme()">
-
-Still Join
-
-</button>
-
-</div>
-
-<div
-id="meme"
-class="meme">
-
-</div>
-
-</div>
-
-</div>
 <script>
+/* Secured by Hpy Ghandhis Community
+   Secured by Hpy Ghandhis Community
+   Secured by Hpy Ghandhis Community */
+const LINKS = [
+  {name:"Join To Community",key:"community",url:"https://hpyghandhisofficial.github.io/community",primary:true,icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg>'},
+  {name:"X",key:"x",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>'},
+  {name:"TikTok",key:"tiktok",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2.2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2Z"/></svg>'},
+  {name:"Douyin",key:"douyin",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2.2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2Z"/></svg>'},
+  {name:"Xiaohongshu",key:"xiaohongshu",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="M7 9h10M7 12h7M7 15h10"/></svg>'},
+  {name:"YouTube",key:"youtube",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg>'},
+  {name:"Pinterest",key:"pinterest",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.8 20.3c0-.8 0-1.8.2-2.7l1.4-5.9s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.8.9 1.8 2 0 1.2-.8 3-1.2 4.7-.4 1.4.7 2.5 2.1 2.5 2.5 0 4.4-2.7 4.4-6.6 0-3.4-2.4-5.8-5.9-5.8-4 0-6.4 3-6.4 6.2 0 1.2.5 2.6 1.1 3.3.1.2.2.4.1.7l-.4 1.5c-.1.5-.3.6-.8.4-1.8-.8-2.9-3.2-2.9-5.1 0-4.2 3-8.1 8.7-8.1 4.6 0 8.2 3.3 8.2 7.7 0 4.6-2.9 8.4-6.9 8.4-1.4 0-2.7-.8-3.1-1.7l-.9 3.4c-.3 1-.9 2-1.3 2.7A10.5 10.5 0 1 0 12 1.5Z"/></svg>'},
+  {name:"Facebook",key:"facebook",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.9v2.2H6.5V13h3.2v9h3.8Z"/></svg>'},
+  {name:"Instagram",key:"instagram",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>'},
+  {name:"Threads",key:"threads",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19.2 11.1c-.4-4.2-2.8-6.5-6.8-6.5-4.5 0-7.1 2.8-7.1 7.4 0 4.7 2.6 7.4 7 7.4 3.1 0 5.1-1.5 5.1-4 0-2-1.4-3.2-3.7-3.2-2 0-3.3.9-3.3 2.4 0 1.1.8 1.8 2 1.8 1.6 0 2.7-1.2 2.7-3.3 0-3.6-2.1-5.8-5.4-5.8"/></svg>'}
+];
 
-// =========================
-// COMMUNITY STATISTICS
-// =========================
-// Secured by Hpy Ghandhis Community
-// Secured by Hpy Ghandhis Community
-// Secured by Hpy Ghandhis Community
-// Secured by Hpy Ghandhis Community
-const isHosted = ['http:', 'https:'].includes(window.location.protocol);
-const statElements = {
-  members: document.getElementById('members'),
-  online: document.getElementById('online'),
-  peak: document.getElementById('peak'),
-  visitors: document.getElementById('visitors')
-};
-
-const initialStats = {
-  members: 947283,
-  online: 62418,
-  peak: 68214,
-  visitors: 12847
-};
-const statsStorageKey = 'hpyGhandhisCommunityStatsV2';
-const formatNumber = value => Math.round(value).toLocaleString('en-US');
-
-let savedStats = null;
-if (isHosted) {
-  try {
-    const raw = localStorage.getItem(statsStorageKey);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && ['members', 'online', 'peak', 'visitors']
-        .every(key => Number.isFinite(parsed[key]))) {
-        savedStats = parsed;
-      }
-    }
-  } catch (_) {}
+const list = document.getElementById("socialLinks");
+const toast = document.getElementById("toast");
+let toastTimer;
+function notify(message){
+  toast.textContent=message;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);
 }
-
-let members = savedStats ? savedStats.members : initialStats.members;
-let online = savedStats ? savedStats.online : initialStats.online;
-let peakToday = savedStats ? savedStats.peak : initialStats.peak;
-let visitors = savedStats ? savedStats.visitors : initialStats.visitors;
-
-function saveStats() {
-  if (!isHosted) return;
-  try {
-    localStorage.setItem(statsStorageKey, JSON.stringify({
-      members, online, peak: peakToday, visitors
-    }));
-  } catch (_) {}
-}
-
-function isStatsOffline() {
+LINKS.forEach(item=>{
+  const a=document.createElement("a");
+  a.className="social"+(item.primary?" primary":"");
+  a.href=item.url||"#";
   // Secured by Hpy Ghandhis Community
-  // Secured by Hpy Ghandhis Community
-  return window.location.protocol === 'file:' ||
-         !['http:', 'https:'].includes(window.location.protocol) ||
-         navigator.onLine === false;
-}
-
-function renderStats() {
-  const statsAreOffline = isStatsOffline();
-  const values = {
-    members: members,
-    online: online,
-    peak: peakToday,
-    visitors: visitors
-  };
-
-  Object.entries(statElements).forEach(([key, element]) => {
-    element.textContent = statsAreOffline ? 'OFFLINE' : formatNumber(values[key]);
-    element.classList.toggle('is-offline', statsAreOffline);
+  if(item.key==="community"){
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+  }
+  a.innerHTML=`<span class="social-icon" aria-hidden="true">${item.icon}</span><span class="social-label">${item.name}</span><span class="arrow" aria-hidden="true">›</span>`;
+  a.addEventListener("pointermove",e=>{
+    const r=a.getBoundingClientRect();a.style.setProperty("--x",(e.clientX-r.left)+"px");a.style.setProperty("--y",(e.clientY-r.top)+"px");
   });
-}
-
-// Secured by Hpy Ghandhis Community
-// Secured by Hpy Ghandhis Community
-let onlineTimer = null;
-
-function scheduleNextOnlineChange() {
-  if (!isHosted || isStatsOffline() || document.hidden) return;
-
-  const delay = 2200 + Math.floor(Math.random() * 4801);
-  onlineTimer = setTimeout(updateOnlineCount, delay);
-}
-
-function updateOnlineCount() {
-  onlineTimer = null;
-  if (!isHosted || isStatsOffline() || document.hidden) return;
-
-  const occasionalSmallStep = Math.random() < 0.12;
-  const step = occasionalSmallStep
-    ? 4 + Math.floor(Math.random() * 3)
-    : 1 + Math.floor(Math.random() * 3);
-
-  const direction = Math.random() < 0.5 ? -1 : 1;
-  const lowerLimit = 10000;
-  const upperLimit = 150000;
-
-  if ((direction < 0 && online > lowerLimit) ||
-      (direction > 0 && online < upperLimit)) {
-    online += direction * step;
-  }
-
-  online = Math.max(lowerLimit, Math.min(upperLimit, online));
-  if (online > peakToday) peakToday = online;
-
-  renderStats();
-  saveStats();
-  scheduleNextOnlineChange();
-}
-
-function pauseOnlineChanges() {
-  if (onlineTimer !== null) {
-    clearTimeout(onlineTimer);
-    onlineTimer = null;
-  }
-}
-
-function resumeOnlineChanges() {
-  pauseOnlineChanges();
-  scheduleNextOnlineChange();
-}
-
-window.addEventListener('offline', () => {
-  pauseOnlineChanges();
-  renderStats();
-});
-window.addEventListener('online', () => {
-  renderStats();
-  resumeOnlineChanges();
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) pauseOnlineChanges();
-  else resumeOnlineChanges();
+  a.addEventListener("click",e=>{
+    if(!item.url){e.preventDefault();notify("Tautan "+item.name+" belum ditambahkan.");return;}
+    if(!/^https?:\/\//i.test(item.url)){e.preventDefault();notify("Gunakan tautan lengkap yang diawali https://");return;}
+    a.target="_blank";a.rel="noopener noreferrer";
+  });
+  list.appendChild(a);
 });
 
-renderStats();
-saveStats();
-if (isHosted && !isStatsOffline() && !document.hidden) {
-  scheduleNextOnlineChange();
-}
-setInterval(() => {
-  if (isStatsOffline()) {
-    pauseOnlineChanges();
-    renderStats();
-  } else {
-    renderStats();
-    if (!document.hidden && onlineTimer === null) scheduleNextOnlineChange();
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab.dataset.tab));
+  });
+});
+
+/* Secured by Hpy Ghandhis Community.
+   Secured by Hpy Ghandhis Community. */
+const STORAGE_KEY="hpy_ghandhis_followers_v2";
+const LEGACY_STORAGE_KEY="hpy_ghandhis_followers_v1";
+const DAY=86400000;
+const now=Date.now();
+let state;
+try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){state=null}
+if(!state||!Number.isInteger(state.count)||state.count<100000||!Number.isFinite(state.nextAt)){
+  // Secured by Hpy Ghandhis Community
+  let legacy=null;
+  try{legacy=JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY)||"null")}catch(e){legacy=null}
+  if(legacy&&Number.isInteger(legacy.count)&&legacy.count>=30000&&Number.isFinite(legacy.nextAt)){
+    state={count:100000+(legacy.count-30000),nextAt:legacy.nextAt};
+  }else{
+    state={count:100000,nextAt:now+(3+Math.floor(Math.random()*8))*DAY};
   }
-}, 3000);
-
-// =========================
-// Secured by Hpy Ghandhis Community
-// =========================
-
-function updateStatus(){
-
-const hour =
-new Date().getHours();
-
-let status =
-'Very Active';
-
-if(hour < 5){
-
-status =
-'Moderate Activity';
-
 }
-
-else if(hour < 11){
-
-status =
-'Growing Activity';
-
+if(now>=state.nextAt){
+  const elapsedPeriods=Math.floor((now-state.nextAt)/(3*DAY))+1;
+  state.count+=elapsedPeriods;
+  state.nextAt=now+(3+Math.floor(Math.random()*8))*DAY;
 }
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}
+document.getElementById("followers").textContent=state.count.toLocaleString("en-US");
 
-else if(hour < 15){
+/* Protection Mode:
+   - Secured by Hpy Ghandhis Community.
+   - Secured by Hpy Ghandhis Community.
+   - Secured by Hpy Ghandhis Community.
+   Secured by Hpy Ghandhis Community. */
+(() => {
+  const overlay = document.getElementById("securityOverlay");
+  const message = document.getElementById("securityMessage");
+  const close = document.getElementById("securityClose");
+  let lastNotice = 0;
+  let resizeTimer;
 
-status =
-'Peak Activity';
+  function warn(text) {
+    const now = Date.now();
+    if (now - lastNotice < 1800) return;
+    lastNotice = now;
+    message.textContent = text;
+    overlay.classList.add("visible");
+  }
+  function dismiss() { overlay.classList.remove("visible"); }
+  close.addEventListener("click", dismiss);
+  overlay.addEventListener("click", e => { if (e.target === overlay) dismiss(); });
+  document.addEventListener("keydown", e => {
+    const key = (e.key || "").toLowerCase();
+    const devtoolsShortcut =
+      key === "f12" ||
+      (e.ctrlKey && e.shiftKey && ["i","j","c"].includes(key)) ||
+      (e.metaKey && e.altKey && ["i","j","c"].includes(key));
+    const viewSource = (e.ctrlKey || e.metaKey) && key === "u";
+    const savePage = (e.ctrlKey || e.metaKey) && key === "s";
+    if (devtoolsShortcut) {
+      e.preventDefault();
+      warn("Shortcut Developer Tools terdeteksi. Mohon hormati perlindungan dan konten website Hpy Ghandhis.");
+    } else if (viewSource || savePage) {
+      e.preventDefault();
+      warn("Aksi tersebut dibatasi pada halaman ini. Terima kasih telah menghargai website Hpy Ghandhis.");
+    }
+  }, true);
+  document.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    warn("Menu klik kanan dinonaktifkan pada website Hpy Ghandhis.");
+  }, true);
+  document.addEventListener("dragstart", e => {
+    if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "SVG")) e.preventDefault();
+  }, true);
 
-}
-
-else if(hour < 19){
-
-status =
-'Active';
-
-}
-
-else{
-
-status =
-'Night Rush';
-
-}
-
-document
-.getElementById('status')
-.innerText =
-status;
-
-}
-
-updateStatus();
-
-// =========================
-// Secured by Hpy Ghandhis Community
-// =========================
-
-let joinCount = 0;
-
-
-function openModal(){
-
-joinCount++;
-
-document
-.getElementById('modal')
-.style.display='flex';
-
-if(joinCount === 5){
-
-document
-.getElementById('meme')
-.innerText =
-'🤨 Bro Is Still Trying?';
-
-}
-
-else if(joinCount === 10){
-
-document
-.getElementById('meme')
-.innerText =
-'🗿 The Server Is Still Locked';
-
-}
-
-else if(joinCount === 20){
-
-document
-.getElementById('meme')
-.innerText =
-'🏆 Achievement Unlocked: Professional Button Clicker';
-
-}
-
-}
-
-function closeModal(){
-
-document
-.getElementById('modal')
-.style.display='none';
-
-}
-
-function showMeme(){
-
-const memes=[
-
-'🗿 Bro Just Unlocked The Outside Lobby',
-'😭 Admin Said The Server Is Not For Everyone',
-'💀 Bro Has No Invite But Unlimited Confidence',
-'🚪 The Door Is Closed, Bestie Is Confused',
-'🧍 POV: You Are Watching Approved Members Enter',
-'🗝️ Admin Is The Owner Of The Key Collection',
-'💅 Sorry Bro, The Moderator Squad Is Busy',
-'🎮 This Server Is Not Your Current Spawn Point',
-'📋 Your Name Is Missing From The VIP Spreadsheet',
-'🗿 Bro Is Trying To Enter With Pure Aura',
-'😭 The Admin Has Left The Door In Private Mode',
-'🤨 Who Approved Your Entry Request?',
-'🚧 Server Entrance Is Currently On Vacation',
-'💀 Bro Got Sent Back To The Welcome Screen',
-'🧃 Stay Hydrated While Waiting For Admin Approval',
-'🎟️ Your Invite Ticket Has Not Spawned Yet',
-'🛡️ The Mods Are Protecting The Server Like Legends',
-'🧍 Bro Is Doing The Outside Lobby Challenge',
-'📡 Your Request Has Reached The Admin Dimension',
-'🗿 The Gatekeeper Is Farming Admin Aura',
-'😎 Great Profile, Unfortunately No Entry Pass',
-'🚪 Knock Knock, Admin Is Still Reviewing',
-'😭 Bro Thought The Server Was An Open World',
-'🔒 Private Server Energy Is Off The Charts',
-'💅 The Admin Team Is Not Accepting Walk-Ins',
-'🧠 Permission Check Has Entered Its Final Form',
-'🧱 The Moderator Wall Has Maximum Durability',
-'🎮 New Player Detected, Invite Missing',
-'🫠 Bro Is Still Waiting For The Unlock Animation',
-'📨 Your Request Is Currently In The Admin Inbox',
-'🗝️ The Master Key Is Not In Your Inventory',
-'🗿 Mods Have Activated Maximum Gatekeeper Energy',
-'🚦 Entry Signal Is Still Red, Bestie',
-'💀 Bro Is Not Getting The Server Tour Today',
-'🤝 We Appreciate Your Visit, Please Wait Outside',
-'🧍 The Server Is Inside, Your Avatar Is Outside',
-'🎟️ Invite Required To Unlock This Digital Kingdom',
-'📋 Admins Are Checking The Official Guest List',
-'😭 Bro Is Stuck In The Permission Tutorial',
-'🛡️ Moderator Protection Is At Maximum Level',
-'🗿 Certified Locked Server Experience',
-'💅 The Server Is In Its Exclusive Era',
-'🎮 This Lobby Requires An Admin-Approved Player',
-'🚪 The Entrance Is Closed Until The Mods Say Otherwise',
-'🧃 Your Patience Is Getting A Legendary Upgrade',
-'💀 The Admin Team Has Not Unlocked The Door',
-'📡 Connection Successful, Permission Unsuccessful',
-'🧍 Bro Is Waiting For A Server Invitation Drop',
-'🗝️ Only The Admin Can Unlock This Achievement',
-'😭 Bestie Is Outside Watching The Server Activity',
-'🧱 The Mods Have Built The Ultimate Welcome Wall',
-'🗿 Bro Has Entered The Waiting Room Cinematic Universe',
-'🎭 Private Server, Private Rules, Public Memes',
-'🔐 The Admin Has Activated Secret Entrance Mode',
-'😎 Your Confidence Is Approved, Your Entry Is Not',
-'📨 The Moderator Team Has Your Request On Record',
-'🚧 The Server Gate Is Currently Under Admin Control',
-'🧠 Bro Needs To Pass The Permission Checkpoint',
-'🎮 The Admin Has Paused The Player Queue',
-'💅 The Mods Are In Their Strict Era Again',
-'🚪 This Door Requires An Official Invitation',
-'🗿 The Server Is Locked With Legendary Admin Energy',
-'😭 Bro Clicked Join And Got A Tutorial Instead',
-'📋 The Guest List Has More Rules Than A Game Manual',
-'🛡️ Mods Are Keeping The Server Peaceful And Private',
-'🧍 Welcome To The Outside Waiting Experience',
-'💀 The Server Has Chosen Its Members-Only Lifestyle',
-'🗝️ Admin Key Required To Continue The Adventure',
-'🎟️ Your Entry Pass Is Still Under Construction',
-'🤨 Bestie, Did You Bring Your Moderator Approval?',
-'🧱 The Server Wall Is Stronger Than Your Wi-Fi',
-'📡 Your Invite Request Is Traveling Through The Internet',
-'🗿 Bro Is Waiting For The Admin To Spawn',
-'🚦 No Green Light, No Server Entrance',
-'😭 The Door Has Not Recognized Your Username',
-'🎮 This Is An Invite-Only Multiplayer Lobby',
-'💅 The Admin Team Controls The Welcome Experience',
-'🫡 Please Wait For The Moderator Announcement',
-'🔒 The Server Is Locked By Official Admin Decision',
-'🧍 Bro Is Watching The Server From Spectator Mode',
-'💀 The Mods Have Activated The Ultimate Door Policy',
-'📨 Your Entry Request Is Still Processing Its Character Arc',
-'🗝️ The Admin Has The Key To Your Next Adventure',
-'🗿 The Gatekeeper Is Currently Unavailable',
-'🎟️ No Invite Found In Your Digital Backpack',
-'😭 Bro Is Waiting For A Permission Update',
-'🚪 The Server Door Is Not A Push Notification',
-'🧠 The Admin Brain Has Confirmed Private Mode',
-'🧃 Enjoy The Lobby While The Mods Check Your Request',
-'🛡️ The Moderator Team Is Guarding Every Pixel',
-'💅 Approved Members Only, Bestie',
-'🎮 You Need An Invite To Unlock This Map',
-'📋 Your Access Status Is Still Under Review',
-'🗿 The Server Has Entered Its Locked Kingdom Era',
-'💀 Bro Is Outside With Premium Patience',
-'🚧 The Admin Team Has Closed The Digital Entrance',
-'🧍 NPC Waiting Animation Activated',
-'🔐 Permission Required To Enter This Server',
-'😭 The Mods Are Not Handing Out Random Invites',
-'📡 Your Request Has Reached The Moderator Radar',
-'🎟️ Your Golden Ticket Is Still Missing',
-'🗝️ The Server Key Is Admin Exclusive',
-'🧱 The Entrance Barrier Has Entered Its Final Form',
-'🗿 Bro Is Farming Waiting Room XP',
-'💅 The Admin Team Is Running A Private Server Club',
-'🚪 The Welcome Door Is Waiting For An Admin Command',
-'🚪 Bro Is Still Outside The Server Storyline',
-'🎮 Access Requires An Approved Invite Code',
-'🛡️ The Mods Are Keeping The Server In Safe Mode',
-'📋 Your Username Needs To Be Added By The Admin',
-'😭 Bestie, The Server Is Not Open Yet',
-'🗿 The Moderator Squad Has Locked The Lobby',
-'🔒 This Server Is Currently Admin-Controlled',
-'🎟️ Entry Pass Not Detected, Please Check Your Inventory',
-'💀 Bro Is Waiting For The Invite DLC',
-'📨 The Admin Has Received Your Knock',
-'🧍 The Outside Lobby Has Become Your New Hangout',
-'🚦 Your Access Request Is Waiting For A Green Signal',
-'🗝️ The Admin Holds The Legendary Unlock Button',
-'💅 This Server Is Too Private For Random Arrivals',
-'🎮 Your Join Request Needs Moderator Approval',
-'🧠 The Permission System Has Spoken',
-'🗿 Bro Has Reached The Final Admin Checkpoint',
-'😭 The Server Is Private, Not A Public Playground',
-'🛡️ The Mods Are Protecting The Community Entrance',
-'🚪 Door Closed Until The Admin Returns',
-'📋 The Moderator List Has Not Updated Your Name',
-'🫡 Wait For An Official Invitation, Champion',
-'💀 The Server Has Entered Full Lock Mode',
-'🎟️ Your Ticket Needs An Admin Signature',
-'🧃 The Waiting Room Is Serving Fresh Patience',
-'🗿 Bro Is Outside Collecting NPC Dialogue',
-'🔐 Only Approved Users Can Enter This Digital Space',
-'🚧 The Admin Has Put New Entries On Hold',
-'📡 Your Access Signal Is Still Awaiting Confirmation',
-'😭 Bro Is Watching The Join Button Like A Movie',
-'🎮 The Server Is Reserved For Invited Players',
-'🧍 Bestie Is Currently In Spectator Mode',
-'💅 The Moderator Team Has The Final Word',
-'🗝️ Admin Approval Is Your Next Unlockable Achievement',
-'🧱 This Server Has A Very Serious Welcome Wall',
-'🗿 Bro Needs To Find The Invite NPC',
-'📨 Your Request Is Waiting In The Moderator Queue',
-'🚪 The Entrance Is Closed For This Server Session',
-'💀 No Invite, No Entry, Just Outside Vibes',
-'🎟️ Your Membership Pass Has Not Been Activated',
-'🛡️ The Admin And Mods Are Guarding The Server',
-'🧠 Your Permission Level Needs Admin Confirmation',
-'😭 The Server Is Not Accepting New Arrivals Right Now',
-'🗿 Bro Is Waiting For The Legendary Admin Reply',
-'🚦 Access Pending, Patience Required',
-'🎮 This Server Is Running Invite-Only Mode',
-'🧍 The Outside Lobby Has Officially Recognized You',
-'💅 The Gatekeeper Team Is Working Overtime',
-'🔒 Admin Locked, Mods Guarded, Entry Restricted',
-'🗝️ The Key Is Safe With The Admin Team',
-'📋 Your Guest Request Needs One More Approval',
-'🫠 Bro Is Still Waiting For The Door To Open',
-'🛡️ Server Access Is Managed By The Moderator Squad',
-'🎟️ Your Invite Is The Missing Achievement',
-'🗿 The Admin Team Has Activated Maximum Privacy',
-'😭 Bro Is Not On The Approved Members List',
-'🚪 Please Wait Until The Server Opens Its Doors',
-'💀 The Mods Have Put The Welcome Gate On Pause',
-'📡 Your Request Has Been Sent To Admin Headquarters',
-'🎮 The Lobby Is Locked Until Further Notice',
-'🧃 Bestie, Patience Is Your Current Power-Up',
-'🧱 The Server Entrance Is Protected By Moderator Energy',
-'🗝️ Admin Permission Is Needed For This Door',
-'🗿 Bro Is Outside With Legendary Waiting Skills',
-'💅 The Server Is In Its Private Membership Era',
-'📋 The Admin Has Not Added Your Username Yet',
-'🚦 Entry Status: Waiting For Moderator Approval',
-'😭 Bro Has Reached The Waiting Room Endgame',
-'🎟️ Invite Required, Good Vibes Welcome',
-'🛡️ The Mods Are Keeping The Server Organized',
-'🚪 This Entrance Is Admin-Approved Only',
-'🧠 Permission Verification Is Still Running',
-'🗿 The Gatekeeper Has Not Given The Green Light',
-'💀 Bro Is Waiting For The Server Unlock Patch',
-'📨 Your Entry Request Is Still In The Queue',
-'🧍 Welcome To The Official Outside Lobby',
-'🔐 The Server Is Locked Until Admin Approval',
-'🎮 Approved Members Have Priority Access',
-'🫡 Please Wait For The Admin Team To Open The Gate',
-'🧱 The Moderator Wall Is Still Standing Strong',
-'😭 Bestie, Your Invite Has Not Spawned Yet',
-'🗝️ The Admin Team Owns The Unlock Button',
-'💅 No Walk-Ins In This Server Era',
-'🗿 Bro Is Doing The Private Server Waiting Challenge',
-'🚧 New Entry Is Currently Restricted By Admins',
-'📋 Your Access Request Needs Moderator Confirmation',
-'🎟️ Your Invitation Is Your Key To The Server',
-'💀 The Server Door Has Entered Its Strict Mode',
-'🧃 Keep Calm, The Admin Is Checking The List',
-'🛡️ The Mods Have Secured The Digital Kingdom',
-'🚪 The Door Opens Only With Official Permission',
-'😭 Bro Is Still In The Outside Chapter',
-'🗿 The Admin Council Has Locked The Server',
-'🎮 This Lobby Is Not Open To Random Players',
-'📡 Your Request Is Awaiting The Admin Signal',
-'🧍 Bro Is Watching The Server From The Waiting Zone',
-'🔒 Private Mode Is Active, Bestie',
-'💅 The Moderator Team Is In Full Control',
-'🗝️ Find The Admin, Find The Key',
-'🎟️ Entry Requires A Valid Server Invitation',
-'💀 The Mods Said The Gate Stays Closed',
-'🫠 Bro Is Waiting For The Admin Unlock Moment',
-'🧱 The Server Has A Moderator-Protected Entrance',
-'📨 Your Request Has Been Added To The Admin Queue',
-'🗿 Certified Waiting Room Champion',
-'🚦 No Approval, No Entry, No Problem',
-'🛡️ Admin Security Is Keeping The Lobby Private',
-'🎮 Your Server Adventure Starts After Approval',
-'😭 Bro Is Still Waiting For The Invite Drop',
-'🔐 This Server Is Locked By The Admin Team',
-'🧍 The Outside Lobby Is Your Current Destination',
-'💅 The Server Is Saving Its Seats For Approved Members',
-'📋 The Mods Are Reviewing The Official Entry List',
-'🗝️ The Master Key Is Not Available To Guests',
-'🗿 Bro Has Been Assigned To The Waiting Area',
-'🚪 No Entry Until The Admin Opens The Door',
-'🎟️ Your Guest Pass Is Still Processing',
-'💀 The Server Is Private And The Mods Know It',
-'🧠 Admin Approval Is Required To Unlock This Level',
-'📡 Your Invite Request Has Reached Its Destination',
-'🧃 Enjoy The Waiting Room, Bestie',
-'🛡️ The Moderator Squad Is On Entrance Duty',
-'😭 Bro Needs An Admin-Approved Invite',
-'🗿 The Server Is Locked With Maximum Admin Aura',
-'🚧 The Gate Is Closed Until The Team Says Go',
-'🎮 This Server Is For Approved Members Only',
-'💅 The Mods Are Keeping The Entrance Exclusive',
-'📋 Your Username Is Still Waiting For Admin Approval',
-'🔒 Server Lock Confirmed, Visitor Status Pending',
-'🫡 Please Wait For The Official Invite Announcement',
-'🧍 Bro Is Outside The Server Like A Side Character',
-'💀 The Admin Has Not Activated Guest Access',
-'🗝️ Only The Admin Team Can Open This Gate',
-'🎟️ Your Entry Ticket Needs Moderator Approval',
-'🗿 The Waiting Room Has Chosen You',
-'🚪 The Server Door Is Not Ready To Open',
-'😭 Bro Is Waiting For The Admin To Press The Button',
-'🛡️ The Server Is Under Moderator Protection',
-'📨 Your Request Is In The Admin Review Queue',
-'💅 Private Server Rules, Bestie',
-'🎮 No Invite Means No Lobby Access',
-'🧱 The Gate Has Been Locked By The Admin Squad',
-'🗿 Bro Is Still Outside The Digital Castle',
-'🚦 The Moderator Green Light Has Not Arrived',
-'🧃 Patience Is Your New Server Companion',
-'🔐 Admin Permission Required To Continue',
-'💀 The Server Has Rejected Walk-In Entries',
-'📋 The Guest List Is Managed By The Mods',
-'🫠 Bro Is Waiting For The Private Server Season',
-'🎟️ Your Invite Is The Key To Everything',
-'🛡️ The Admin Team Is Keeping The Server Secure',
-'🚪 Please Return When The Gate Is Open',
-'😭 Bestie Is Still In The Loading Lobby',
-'🗿 The Admin Has Locked The Server For Members',
-'🎮 The Moderator Team Controls The Player Entrance',
-'📡 Your Request Is Waiting For The Admin Reply',
-'💅 The Server Is Not Accepting Random Guests Today',
-'🧱 The Mods Have Built A Strong Welcome Barrier',
-'🗝️ Admin Key Required, Bestie',
-'💀 Bro Is Outside Waiting For The Patch Notes',
-'🧍 Your Avatar Has Reached The Server Entrance',
-'🔒 The Server Is Locked Until The Admin Says Otherwise',
-'🎟️ An Official Invite Is Required For Entry',
-'🫡 Thank You For Waiting, Future Member',
-'🗿 The Gatekeeper Is Still On Duty',
-'📋 Your Entry Request Needs One Final Check',
-'🚧 The Admin Team Has Paused The Welcome Gate',
-'😭 Bro Is Waiting For The Server To Respawn',
-'🛡️ The Mods Are Guarding The Private Lobby',
-'🎮 Approved Players Only, No Random Spawn',
-'💅 The Admin Team Is Running The Exclusive Club',
-'📨 Your Invite Request Is Still Being Reviewed',
-'🗝️ The Admin Has The Key To This Server',
-'🧃 Stay Patient While The Gate Is Locked',
-'🗿 The Server Is In Its Admin-Controlled Era',
-'🚪 No Entry Without Moderator Approval',
-'💀 Bro Is Still Waiting At The Digital Door',
-'📡 The Server Has Received Your Request',
-'🎟️ Your Membership Invite Is Not Active Yet',
-'🧍 The Waiting Room Is Your Temporary Spawn',
-'🧠 The Admin Team Has Enabled Private Access',
-'🛡️ Server Entry Is Protected By The Mods',
-'😭 The Door Is Closed, But Your Patience Is Open',
-'🗿 Bro Needs To Unlock The Invite Achievement',
-'🔐 This Server Is Not Publicly Accessible',
-'💅 The Mods Are Keeping Things Members-Only',
-'🚦 Entry Is Pending The Admin Green Light',
-'🎮 The Lobby Is Closed Until Admin Approval',
-'📋 Your Name Needs To Be On The Approved List',
-'🗝️ The Master Key Is Staying With The Moderators',
-'💀 The Server Has Entered Its Locked Era',
-'🧃 Thanks For Visiting, Please Wait For An Invite',
-'🚪 The Admin Team Has The Final Say',
-'🚪 Bro Is Waiting For The Door To Open',
-'🛡️ The Moderator Squad Is Keeping The Gate Secure',
-'🗿 The Server Is Private, Bestie',
-'📨 Your Request Is Waiting For A Moderator',
-'🎟️ Invite Required To Enter The Server Zone',
-'😭 Bro Has Been Returned To The Waiting Lobby',
-'🔒 The Admin Has Locked The Server Entrance',
-'💅 The Gatekeeper Team Is Not Taking Walk-Ins',
-'🧍 Your Current Role Is Outside Observer',
-'🎮 This Server Requires An Approved Invitation',
-'🧱 The Moderator Wall Is Not Moving Today',
-'🗝️ The Admin Holds The Only Unlock Key',
-'📡 Your Entry Request Is Still Processing',
-'🗿 Bro Is Waiting For The Admin Permission Drop',
-'🚧 The Server Is Closed To Uninvited Visitors',
-'🛡️ Admin And Moderator Approval Required',
-'😭 Bestie, The Server Is Still In Private Mode',
-'🎟️ Your Invite Pass Is The Missing Piece',
-'💀 The Mods Have Not Opened The Gate Yet',
-'🧠 The Permission System Is Waiting For Admin Confirmation',
-'🚪 The Server Door Opens On Admin Command',
-'🫡 Please Wait For The Official Server Invite',
-'🧃 Waiting Room Vibes Only For Now',
-'🗿 The Admin Team Has Locked The Digital Kingdom',
-'📋 Your Guest Status Is Still Pending',
-'🎮 The Server Is Reserved For Approved Members',
-'🔐 Entry Restricted By The Admin Team',
-'😭 Bro Is Still Outside The Server Universe',
-'🛡️ The Mods Are Keeping The Server Private',
-'🚦 Your Entry Light Is Still Red',
-'💅 The Server Is In Its Invite-Only Era',
-'🗝️ Admin Permission Is Your Golden Ticket',
-'🧍 Bro Is Waiting At The Server Gate',
-'📨 Your Request Has Reached The Moderator Desk',
-'🧱 The Server Entrance Is Protected By Admin Rules',
-'💀 No Invite, No Entry, Just Waiting',
-'🗿 The Gatekeeper Has Not Approved Your Arrival',
-'🎟️ Your Server Pass Needs An Admin Signature',
-'🚪 Please Wait Until The Admin Unlocks The Door',
-'🧃 Bestie, Patience Is The Only Power-Up Available',
-'🛡️ The Moderator Squad Has Secured The Lobby',
-'📋 Admins Are Checking The Approved Member List',
-'😭 Bro Is Waiting For The Invite To Drop',
-'🔒 Private Server Mode Is Still Active',
-'🎮 Your Entry Request Needs Moderator Approval',
-'🗿 The Server Is Locked With Admin-Level Aura',
-'💅 The Mods Are In Their Exclusive Era',
-'🚧 The Entrance Is Closed For This Session',
-'📡 Request Received, Access Not Yet Approved',
-'🧍 Bro Is Outside In Spectator Mode',
-'🗝️ The Admin Team Controls The Server Key',
-'💀 The Server Has No Open Guest Slots',
-'🎟️ Only Invited Members Can Enter',
-'🫡 Thanks For Knocking, Please Wait For Approval',
-'🚪 The Door Is Closed Until Further Notice',
-'🧠 Admin Approval Is The Next Quest',
-'🛡️ The Server Is Protected By Its Moderator Team',
-'🗿 Bro Is Waiting For The Unlock Button',
-'📨 Your Request Is Still In The Queue',
-'💅 Bestie, The Server Is Not Open Yet',
-'🎮 This Lobby Is For Approved Players Only',
-'🔐 The Admin Has Activated Private Entrance Mode',
-'😭 Bro Is Still In The Outside Lobby Arc',
-'🧱 The Mods Have Secured The Digital Gate',
-'🎟️ Your Invitation Has Not Been Detected',
-'🚦 Wait For The Admin Green Light',
-'🗿 The Server Is Locked, The Memes Are Inside',
-'🧃 Enjoy Your Temporary Waiting Room Membership',
-'📋 Your Username Is Awaiting Moderator Review',
-'💀 Bro Is Not On The Approved Guest List',
-'🗝️ The Admin Has The Only Working Key',
-'🛡️ Moderator Approval Is Required For Entry',
-'🚪 The Server Door Is Waiting For Admin Permission',
-'😭 Bestie, You Need An Official Invite',
-'🎮 Server Access Is Currently Restricted',
-'🗿 The Gatekeeper Is Still Checking The List',
-'📡 Your Request Has Been Sent To Admin Headquarters',
-'💅 The Server Is Members-Only, Bestie',
-'🧍 Bro Is Still Outside The Digital Castle',
-'🔒 The Admin Team Has Locked The Entrance',
-'🎟️ Your Access Pass Is Still Pending',
-'🧠 Permission Verification Requires Admin Approval',
-'🚧 The Mods Have Paused New Entries',
-'💀 Bro Has Reached The Locked Server Ending',
-'🫡 Please Wait For The Moderator Announcement',
-'🗝️ The Master Key Is With The Admin Squad',
-'🗿 Certified Admin-Locked Server Moment',
-'📨 Your Entry Request Is Waiting For Its Turn',
-'🛡️ The Moderator Team Is Keeping Things Organized',
-'🚪 The Door Opens Only For Approved Members',
-'😭 Bro Is Waiting For The Invite Season Finale',
-'🎮 No Invite, No Spawn, No Problem',
-'💅 The Admin Team Is Keeping The Server Exclusive',
-'📋 Your Guest Pass Needs A Final Review',
-'🧃 Stay Chill While The Mods Check Your Request',
-'🔐 The Server Is Locked By Official Admin Decision',
-'🗿 Bro Is Farming Waiting Room Experience',
-'🚦 Entry Status: Waiting For Moderator Approval',
-'🎟️ Your Invitation Is Required To Continue',
-'🧍 The Server Is Inside, Bestie Is Outside',
-'💀 The Admin Has Not Opened Guest Access',
-'🛡️ The Mods Are Guarding The Entrance Like Pros',
-'📡 Your Join Request Has Reached The Admin Panel',
-'🗝️ Admin Key Required To Unlock The Next Level',
-'🚧 The Server Entrance Is Currently Restricted',
-'😭 Bro Is Still Waiting For The Door Animation',
-'🗿 The Server Is In Its Private Kingdom Era',
-'🎮 Approved Members Have Entered The Lobby',
-'💅 The Moderator Team Has The Final Word',
-'📋 Your Name Needs To Be Added By An Admin',
-'🔒 Private Server, Admin-Controlled Access',
-'🫡 Please Wait For An Official Invitation',
-'🧱 The Server Gate Is Protected By Moderator Rules',
-'💀 Bro Is Waiting Outside With Maximum Patience',
-'🚪 The Admin Has Locked The Door For Now',
-'🧃 Your Next Power-Up Is Admin Approval',
-'🗿 The Mods Have Activated Full Gatekeeper Mode',
-'🎟️ Entry Requires A Valid Invite',
-'📨 Your Request Is Still Under Review',
-'😭 Bestie, The Server Is Not Accepting Visitors',
-'🛡️ The Admin Team Is Protecting The Community',
-'🎮 This Server Is Invite-Only, Bro',
-'🔑 The Key Is With Admin, Not With Visitors',
-'🚦 The Moderator Signal Has Not Turned Green',
-'🧍 Bro Is Waiting In The Official Outside Lobby',
-'💅 The Server Is Saving Its Seats For Members',
-'📋 The Admin Has Not Approved Your Entry Yet',
-'🗿 The Gatekeeper Has Entered The Chat',
-'💀 The Server Door Is Still Locked',
-'🤝 Thanks For Visiting, Come Back With An Invite'
-];
-
-document
-.getElementById('meme')
-.innerText =
-
-memes[
-Math.floor(
-Math.random()*memes.length
-)
-];
-
-}
-
-// =========================
-// Secured by Hpy Ghandhis Community
-// Secured by Hpy Ghandhis Community.
-// Secured by Hpy Ghandhis Community.
-(function setupOfflineOnlyToast() {
-  const toast = document.getElementById('downloadToast');
-  const shownKey = 'hpyGhandhisOfflineToastShownV2';
-  if (!toast) return;
-
-  let offlineToastTimer = null;
-  let hideToastTimer = null;
-
-  function hasAlreadyShown() {
-    try {
-      return localStorage.getItem(shownKey) === 'yes';
-    } catch (_) {
-      try {
-        return sessionStorage.getItem(shownKey) === 'yes';
-      } catch (_) {
-        return false;
+  // Secured by Hpy Ghandhis Community.
+  //Secured by Hpy Ghandhis Community.
+  function checkViewport() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const widthGap = Math.abs(window.outerWidth - window.innerWidth);
+      const heightGap = Math.abs(window.outerHeight - window.innerHeight);
+      if (widthGap > 280 || heightGap > 220) {
+        warn("Perubahan ukuran jendela terdeteksi. Jika kamu sedang menggunakan Developer Tools, harap gunakan website secara wajar.");
       }
-    }
+    }, 900);
   }
-
-  function markAsShown() {
-    try {
-      localStorage.setItem(shownKey, 'yes');
-    } catch (_) {
-      try {
-        sessionStorage.setItem(shownKey, 'yes');
-      } catch (_) {}
-    }
-  }
-
-  function isOfflineForToast() {
-    return window.location.protocol === 'file:' ||
-           !['http:', 'https:'].includes(window.location.protocol) ||
-           navigator.onLine === false;
-  }
-
-  function cancelPendingToast() {
-    if (offlineToastTimer !== null) {
-      clearTimeout(offlineToastTimer);
-      offlineToastTimer = null;
-    }
-    if (hideToastTimer !== null) {
-      clearTimeout(hideToastTimer);
-      hideToastTimer = null;
-    }
-    toast.classList.remove('show');
-  }
-
-  function scheduleOfflineToast() {
-    if (!isOfflineForToast() || hasAlreadyShown() || offlineToastTimer !== null) return;
-
-    // SSecured by Hpy Ghandhis Community.
-    offlineToastTimer = window.setTimeout(() => {
-      offlineToastTimer = null;
-      if (!isOfflineForToast() || hasAlreadyShown()) return;
-
-      toast.classList.add('show');
-      markAsShown();
-
-      // Secured by Hpy Ghandhis Community.
-      hideToastTimer = window.setTimeout(() => {
-        toast.classList.remove('show');
-        hideToastTimer = null;
-      }, 13000);
-    }, 21000);
-  }
-
-  function handleConnectionChange() {
-    if (isOfflineForToast()) {
-      scheduleOfflineToast();
-    } else {
-      cancelPendingToast();
-    }
-  }
-
-  window.addEventListener('offline', handleConnectionChange);
-  window.addEventListener('online', handleConnectionChange);
-
-  // Secured by Hpy Ghandhis Community
-  // Secured by Hpy Ghandhis Community
-  handleConnectionChange();
+  window.addEventListener("resize", checkViewport, { passive: true });
 })();
 
-// =========================
-// Secured by Hpy Ghandhis Community
-// =========================
+</script>
 
-function showRecord(){
+<!-- Secured by Hpy Ghandhis Community -->
+<style id="hpy-game-feature-style">
+  #hpy-game-launcher {
+    position:fixed !important; right:0 !important; top:50% !important;
+    transform:translateY(-50%) !important; z-index:2147483645 !important;
+    display:flex; align-items:center; justify-content:center;
+    width:48px; min-height:190px; padding:13px 9px;
+    border:1px solid rgba(190,205,255,.45); border-right:0;
+    border-radius:15px 0 0 15px; color:#fff; cursor:pointer;
+    background:linear-gradient(160deg,#5b8dff,#825bdc);
+    box-shadow:0 8px 30px rgba(65,85,190,.4);
+    font:700 13px/1.35 var(--sans, Arial, sans-serif);
+    letter-spacing:.3px; writing-mode:vertical-rl;
+    pointer-events:auto !important;
+    opacity:1; visibility:visible;
+    transition:opacity .35s ease, visibility .35s ease;
+  }
+  #hpy-game-launcher.hpy-idle {
+    opacity:0; visibility:hidden; pointer-events:none !important;
+  }
+  #hpy-game-overlay {
+    position:fixed; inset:0; z-index:2147483646;
+    display:none; background:#03060f;
+    isolation:isolate; pointer-events:auto;
+  }
+  #hpy-game-overlay.open { display:block; }
+  #hpy-game-frame {
+    position:absolute; inset:0; z-index:1;
+    display:block; width:100%; height:100%;
+    border:0; background:#101827; pointer-events:auto;
+  }
+  #hpy-game-close {
+    position:fixed !important; z-index:2147483647 !important;
+    top:max(12px,env(safe-area-inset-top));
+    right:max(12px,env(safe-area-inset-right));
+    width:48px; height:48px; display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,.45); border-radius:50%;
+    color:#fff; background:#101827; font:700 28px/1 Arial,sans-serif;
+    cursor:pointer; pointer-events:auto !important; touch-action:manipulation;
+  }
+  @media(max-width:600px) {
+    #hpy-game-launcher { width:42px; min-height:174px; font-size:12px; }
+  }
+</style>
+<button id="hpy-game-launcher" type="button">🎮 Pengen Bermain Game ?</button>
+<div id="hpy-game-overlay" role="dialog" aria-modal="true" aria-label="Stickman Runner Game">
+  <iframe id="hpy-game-frame" title="Stickman Runner: Hyper Speed Battle"
+    sandbox="allow-scripts allow-pointer-lock" allow="autoplay"></iframe>
+  <button id="hpy-game-close" type="button" aria-label="Tutup game">×</button>
+</div>
+<script id="hpy-game-feature-script">
+(() => {
+  const launcher = document.getElementById('hpy-game-launcher');
+  const overlay = document.getElementById('hpy-game-overlay');
+  const frame = document.getElementById('hpy-game-frame');
+  const close = document.getElementById('hpy-game-close');
+  const encodedGame = 'PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImlkIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEsbWF4aW11bS1zY2FsZT0xLHVzZXItc2NhbGFibGU9bm8iPgo8bWV0YSBuYW1lPSJ0aGVtZS1jb2xvciIgY29udGVudD0iIzEwMTgyNyI+Cjx0aXRsZT5TdGlja21hbiBSdW5uZXI6IEh5cGVyIFNwZWVkIEJhdHRsZSBCeSBIcHkgR2hhbmRoaXMgQ29tbXVuaXR5PC90aXRsZT4KPHN0eWxlPgo6cm9vdHstLWJnOiMxMDE4Mjc7LS1wYW5lbDpyZ2JhKDEwLDE4LDMxLC43OCk7LS1saW5lOnJnYmEoMjU1LDI1NSwyNTUsLjEzKTstLW11dGVkOiM5ZWFjYzA7LS1jeWFuOiM2MmU4ZjI7LS1taW50OiM1Y2U2YmY7LS1waW5rOiNmZjYzOGV9Cip7Ym94LXNpemluZzpib3JkZXItYm94fWh0bWwsYm9keXttYXJnaW46MDt3aWR0aDoxMDAlO2hlaWdodDoxMDAlO292ZXJmbG93OmhpZGRlbjtiYWNrZ3JvdW5kOnZhcigtLWJnKTtjb2xvcjojZjVmOGZjO2ZvbnQtZmFtaWx5OkludGVyLHVpLXNhbnMtc2VyaWYsc3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sIlNlZ29lIFVJIixzYW5zLXNlcmlmfQpib2R5e2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcn0jYXBwe3Bvc2l0aW9uOnJlbGF0aXZlO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMGR2aDttYXgtd2lkdGg6MTYwMHB4O21heC1oZWlnaHQ6MTAwMHB4O292ZXJmbG93OmhpZGRlbjtpc29sYXRpb246aXNvbGF0ZTtiYWNrZ3JvdW5kOiMxODI4M2J9CmNhbnZhc3tkaXNwbGF5OmJsb2NrO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7dG91Y2gtYWN0aW9uOm5vbmV9Ci5odWR7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtwYWRkaW5nOmNsYW1wKDEycHgsMnZ3LDI0cHgpO2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47cG9pbnRlci1ldmVudHM6bm9uZX0KLnRvcHtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47YWxpZ24taXRlbXM6ZmxleC1zdGFydDtnYXA6MTJweH0uYnJhbmR7Zm9udC1zaXplOmNsYW1wKDEycHgsMS43dncsMThweCk7Zm9udC13ZWlnaHQ6OTUwO2xldHRlci1zcGFjaW5nOi4xZW07dGV4dC10cmFuc2Zvcm06dXBwZXJjYXNlO3RleHQtc2hhZG93OjAgMnB4IDE0cHggIzAwMDh9LmJyYW5kIHNwYW57ZGlzcGxheTpibG9jazttYXJnaW4tdG9wOjRweDtjb2xvcjp2YXIoLS1jeWFuKTtmb250LXNpemU6LjY1ZW07bGV0dGVyLXNwYWNpbmc6LjIyZW19Ci5zdGF0c3tkaXNwbGF5OmZsZXg7Z2FwOjhweDtqdXN0aWZ5LWNvbnRlbnQ6ZmxleC1lbmQ7ZmxleC13cmFwOndyYXB9LnN0YXR7bWluLXdpZHRoOjc2cHg7cGFkZGluZzo4cHggMTFweDtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTNweDtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsKTtiYWNrZHJvcC1maWx0ZXI6Ymx1cigxMnB4KTtib3gtc2hhZG93OjAgOHB4IDI0cHggIzAwMDJ9LnN0YXQgc21hbGx7ZGlzcGxheTpibG9jaztjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjlweDtmb250LXdlaWdodDo4NTA7bGV0dGVyLXNwYWNpbmc6LjEzZW19LnN0YXQgc3Ryb25ne2ZvbnQtc2l6ZTpjbGFtcCgxM3B4LDEuOHZ3LDE5cHgpO2ZvbnQtdmFyaWFudC1udW1lcmljOnRhYnVsYXItbnVtc30KLmJvdHRvbXtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47YWxpZ24taXRlbXM6ZmxleC1lbmQ7Z2FwOjEwcHh9LnN0YXR1c3tib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjlweCAxM3B4O2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpO2ZvbnQtc2l6ZToxMHB4O2ZvbnQtd2VpZ2h0OjkwMDtsZXR0ZXItc3BhY2luZzouMTJlbX0uc3RhdHVzIGJ7Y29sb3I6dmFyKC0tY3lhbil9Ci5jb250cm9sc3tkaXNwbGF5OmZsZXg7Z2FwOjdweDtwb2ludGVyLWV2ZW50czphdXRvO2FsaWduLWl0ZW1zOmNlbnRlcjtmbGV4LXdyYXA6d3JhcDtqdXN0aWZ5LWNvbnRlbnQ6ZmxleC1lbmR9LmFjdGlvbi1jb250cm9se2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9LnVpLWJ0biwudG91Y2gtYnRue2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czoxMnB4O3BhZGRpbmc6MTBweCAxM3B4O2JhY2tncm91bmQ6cmdiYSgxMCwxOCwzMSwuODYpO2NvbG9yOiNmZmY7Zm9udC13ZWlnaHQ6OTAwO2N1cnNvcjpwb2ludGVyO2JhY2tkcm9wLWZpbHRlcjpibHVyKDEwcHgpfQoudWktYnRue2Rpc3BsYXk6aW5saW5lLWZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7Z2FwOjhweDttaW4taGVpZ2h0OjQwcHg7cGFkZGluZzo5cHggMTRweDtib3JkZXItY29sb3I6cmdiYSgxNDUsMTkwLDIyMCwuMjIpO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE0NWRlZyxyZ2JhKDIwLDM5LDU5LC45NCkscmdiYSg4LDE3LDMxLC45NCkpO2JveC1zaGFkb3c6MCA4cHggMjJweCAjMDAwMyxpbnNldCAwIDFweCByZ2JhKDI1NSwyNTUsMjU1LC4wOCk7Zm9udC1zaXplOjEwcHg7bGV0dGVyLXNwYWNpbmc6LjFlbTt0cmFuc2l0aW9uOnRyYW5zZm9ybSAuMnMsYm9yZGVyLWNvbG9yIC4ycyxib3gtc2hhZG93IC4ycyxiYWNrZ3JvdW5kIC4yc30KLnVpLWJ0biBzdmd7d2lkdGg6MTZweDtoZWlnaHQ6MTZweDtmbGV4Om5vbmU7c3Ryb2tlOmN1cnJlbnRDb2xvcjtmaWxsOm5vbmU7c3Ryb2tlLXdpZHRoOjEuODtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7Y29sb3I6dmFyKC0tY3lhbik7ZmlsdGVyOmRyb3Atc2hhZG93KDAgMCA1cHggIzYyZThmMjU1KX0KLnVpLWJ0bjpob3Zlcnt0cmFuc2Zvcm06dHJhbnNsYXRlWSgtMXB4KTtib3JkZXItY29sb3I6IzYyZThmMjg4O2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE0NWRlZywjMWIzNDQ5LCMxMDFlMzEpO2JveC1zaGFkb3c6MCAxMHB4IDI2cHggIzAwMDUsMCAwIDE4cHggIzYyZThmMjFjLGluc2V0IDAgMXB4ICNmZmZmZmYxOH0KLnVpLWJ0bjphY3RpdmV7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoMCkgc2NhbGUoLjk3KX0KLnVpLWJ0bjpmb2N1cy12aXNpYmxle291dGxpbmU6MnB4IHNvbGlkIHZhcigtLWN5YW4pO291dGxpbmUtb2Zmc2V0OjNweH0KLnVpLWJ0blthcmlhLXByZXNzZWQ9InRydWUiXXtib3JkZXItY29sb3I6IzYyZThmMjg4O2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE0NWRlZywjMTYzYjQ4LCMxMDI1MzgpfQoudWktYnRuW2FyaWEtcHJlc3NlZD0idHJ1ZSJdIHN2Z3tjb2xvcjp2YXIoLS1taW50KX0KLnRvdWNoe3Bvc2l0aW9uOmFic29sdXRlO2xlZnQ6MTRweDtyaWdodDoxNHB4O2JvdHRvbTptYXgoMTZweCxlbnYoc2FmZS1hcmVhLWluc2V0LWJvdHRvbSkpO2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnQ7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMHB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDo2fS50b3VjaC1ncm91cHtkaXNwbGF5OmZsZXg7Z2FwOjEwcHg7YWxpZ24taXRlbXM6Y2VudGVyfS50b3VjaC1idG57cG9pbnRlci1ldmVudHM6YXV0bztkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7Z2FwOjZweDttaW4td2lkdGg6Y2xhbXAoNjhweCwxOXZ3LDkycHgpO21pbi1oZWlnaHQ6Y2xhbXAoNThweCwxNXZ3LDcycHgpO3BhZGRpbmc6MTBweCAxMnB4O2ZvbnQtc2l6ZToxMXB4O2xldHRlci1zcGFjaW5nOi4wNmVtO3RvdWNoLWFjdGlvbjpub25lO3VzZXItc2VsZWN0Om5vbmU7LXdlYmtpdC11c2VyLXNlbGVjdDpub25lOy13ZWJraXQtdGFwLWhpZ2hsaWdodC1jb2xvcjp0cmFuc3BhcmVudDtib3gtc2hhZG93OjAgOHB4IDIycHggIzAwMDR9LnRvdWNoLWJ0bi5hdHRhY2t7bWluLXdpZHRoOmNsYW1wKDc4cHgsMjJ2dywxMDRweCk7Ym9yZGVyLWNvbG9yOiNmZjYzOGU5OTtjb2xvcjojZmZjMmQyO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE0NWRlZywjNTQyNjNmZWYsIzI0MWEzMGY1KX0udG91Y2gtYnRuOmFjdGl2ZXt0cmFuc2Zvcm06c2NhbGUoLjk0KTtmaWx0ZXI6YnJpZ2h0bmVzcygxLjIpfQouYmF0dGxlYmFye3Bvc2l0aW9uOmFic29sdXRlO3otaW5kZXg6Mzt0b3A6Y2xhbXAoODJweCwxMnZoLDEyNnB4KTtsZWZ0OjUwJTt0cmFuc2Zvcm06dHJhbnNsYXRlWCgtNTAlKTt3aWR0aDptaW4oNDIwcHgsY2FsYygxMDAlIC0gMzBweCkpO3BhZGRpbmc6MTJweCAxNHB4O2JvcmRlcjoxcHggc29saWQgI2ZmNjM4ZTY2O2JvcmRlci1yYWRpdXM6MTVweDtiYWNrZ3JvdW5kOnJnYmEoOCwxNCwyNSwuODQpO2JhY2tkcm9wLWZpbHRlcjpibHVyKDEycHgpO3BvaW50ZXItZXZlbnRzOm5vbmV9LmJhcmxpbmV7ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxMnB4O21hcmdpbjo3cHggMCA1cHg7Zm9udC1zaXplOjEwcHg7Zm9udC13ZWlnaHQ6OTAwO2xldHRlci1zcGFjaW5nOi4xMmVtfS5tZXRlcntoZWlnaHQ6OHB4O2JvcmRlci1yYWRpdXM6OTlweDtiYWNrZ3JvdW5kOiNmZmZmZmYyMDtvdmVyZmxvdzpoaWRkZW59Lm1ldGVyIGl7ZGlzcGxheTpibG9jazt3aWR0aDoxMDAlO2hlaWdodDoxMDAlO2JvcmRlci1yYWRpdXM6OTlweDtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCg5MGRlZywjZmY1NTdmLCNmZmIzNmIpO3RyYW5zaXRpb246d2lkdGggLjEyc30ubWV0ZXIucGxheWVyIGl7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoOTBkZWcsIzQ1ZGZiNiwjNjJlOGYyKX0uYmF0dGxlZm9vdHtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47bWFyZ2luLXRvcDo4cHg7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxMHB4O2ZvbnQtd2VpZ2h0OjgwMH0KLm92ZXJsYXl7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDt6LWluZGV4OjIwO2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcjtwYWRkaW5nOjE4cHg7YmFja2dyb3VuZDojMDUwYTEzYTg7YmFja2Ryb3AtZmlsdGVyOmJsdXIoOHB4KTtwb2ludGVyLWV2ZW50czphdXRvfS5wYW5lbHtwb3NpdGlvbjpyZWxhdGl2ZTt6LWluZGV4OjIxO3BvaW50ZXItZXZlbnRzOmF1dG99LnByaW1hcnl7cG9zaXRpb246cmVsYXRpdmU7ei1pbmRleDoyMjtwb2ludGVyLWV2ZW50czphdXRvO3RvdWNoLWFjdGlvbjptYW5pcHVsYXRpb259LnBhbmVse3dpZHRoOm1pbig1MDBweCw5NHZ3KTtwYWRkaW5nOmNsYW1wKDIycHgsNHZ3LDM4cHgpO2JvcmRlcjoxcHggc29saWQgI2ZmZmZmZjI0O2JvcmRlci1yYWRpdXM6MjRweDtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxNDVkZWcsIzE3MmE0MGY1LCMwYjE0MjJmNSk7Ym94LXNoYWRvdzowIDI1cHggOTBweCAjMDAwOTt0ZXh0LWFsaWduOmNlbnRlcn0ua2lja2Vye2NvbG9yOnZhcigtLWN5YW4pO2ZvbnQtc2l6ZToxMHB4O2ZvbnQtd2VpZ2h0Ojk1MDtsZXR0ZXItc3BhY2luZzouMjVlbX0ucGFuZWwgaDF7bWFyZ2luOjEycHggMDtmb250LXNpemU6Y2xhbXAoMjdweCw1dncsNDVweCk7bGluZS1oZWlnaHQ6MS4wMjtsZXR0ZXItc3BhY2luZzotLjA0NWVtfS5wYW5lbCBwe2NvbG9yOiNhZmJlZDA7Zm9udC1zaXplOjE0cHg7bGluZS1oZWlnaHQ6MS42NX0ucHJpbWFyeXttYXJnaW4tdG9wOjEwcHg7Ym9yZGVyOjA7Ym9yZGVyLXJhZGl1czoxM3B4O3BhZGRpbmc6MTRweCAyNXB4O2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDExMGRlZywjNDVkOWU5LCM2NmVmYzEpO2NvbG9yOiMwOTIwMmI7Zm9udC13ZWlnaHQ6OTUwO2xldHRlci1zcGFjaW5nOi4xZW07Y3Vyc29yOnBvaW50ZXJ9LmhpbnR7bWFyZ2luLXRvcDoxNnB4IWltcG9ydGFudDtmb250LXNpemU6MTFweCFpbXBvcnRhbnQ7Y29sb3I6Izg3OThhZCFpbXBvcnRhbnR9Ci5oaWRkZW57ZGlzcGxheTpub25lIWltcG9ydGFudH0KQG1lZGlhKG1heC13aWR0aDo2NTBweCl7CiAudG9we2dhcDo1cHh9LmJyYW5ke21heC13aWR0aDoxMDVweDtmb250LXNpemU6MTFweH0KIC5zdGF0c3ttYXgtd2lkdGg6NzIlO2dhcDo1cHh9LnN0YXR7bWluLXdpZHRoOjU4cHg7cGFkZGluZzo2cHggN3B4fQogLnN0YXQgc21hbGx7Zm9udC1zaXplOjhweH0uc3RhdCBzdHJvbmd7Zm9udC1zaXplOjEzcHh9CiAudG91Y2gtZ3JvdXB7Z2FwOjhweH0KIC50b3VjaC1idG57bWluLXdpZHRoOmNsYW1wKDYycHgsMTh2dyw4MnB4KTttaW4taGVpZ2h0OjU4cHg7cGFkZGluZzo4cHggOXB4O2ZvbnQtc2l6ZToxMHB4fQogLnRvdWNoLWJ0bi5hdHRhY2t7bWluLXdpZHRoOmNsYW1wKDc2cHgsMjF2dyw5NnB4KX0KIC5jb250cm9sc3tnYXA6NXB4fS5jb250cm9scyAudWktYnRue3BhZGRpbmc6N3B4IDlweDtmb250LXNpemU6MTBweH0KIC5zdGF0dXN7Zm9udC1zaXplOjhweDtwYWRkaW5nOjhweH0KIC5iYXR0bGViYXJ7dG9wOmNsYW1wKDc2cHgsMTJ2aCwxMDRweCk7cGFkZGluZzoxMHB4IDEycHh9CiAuZGVza3RvcC1oaW50e2Rpc3BsYXk6bm9uZX0KfQpAbWVkaWEobWF4LXdpZHRoOjM4MHB4KXsKIC5odWR7cGFkZGluZzoxMHB4fQogLnRvdWNoe2xlZnQ6MTBweDtyaWdodDoxMHB4O2JvdHRvbTptYXgoMTJweCxlbnYoc2FmZS1hcmVhLWluc2V0LWJvdHRvbSkpfQogLnRvdWNoLWdyb3Vwe2dhcDo2cHh9CiAudG91Y2gtYnRue21pbi13aWR0aDo1OHB4O21pbi1oZWlnaHQ6NTRweDtwYWRkaW5nOjdweDtmb250LXNpemU6OXB4fQogLnRvdWNoLWJ0bi5hdHRhY2t7bWluLXdpZHRoOjcwcHh9CiAuYnJhbmR7bWF4LXdpZHRoOjg2cHg7Zm9udC1zaXplOjEwcHh9CiAuc3RhdHN7bWF4LXdpZHRoOjc0JTtnYXA6NHB4fQogLnN0YXR7bWluLXdpZHRoOjUycHg7cGFkZGluZzo1cHggNnB4fQogLmNvbnRyb2xzIC51aS1idG57cGFkZGluZzo2cHggN3B4O2ZvbnQtc2l6ZTo5cHh9Cn0KCkBtZWRpYSAoaG92ZXI6bm9uZSkgYW5kIChwb2ludGVyOmNvYXJzZSl7CiAudG91Y2h7ZGlzcGxheTpmbGV4IWltcG9ydGFudH0KIC5kZXNrdG9wLWhpbnR7ZGlzcGxheTpub25lfQogLyogU2VjdXJlZCBieSBIcHkgR2hhbmRoaXMgQ29tbXVuaXR5ICovCiAuYm90dG9te2Rpc3BsYXk6YmxvY2shaW1wb3J0YW50fQogLmJvdHRvbSAuc3RhdHVze2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9CiAvKiBTZWN1cmVkIGJ5IEhweSBHaGFuZGhpcyBDb21tdW5pdHkgKi8KIC5ib3R0b20gLmNvbnRyb2xzewogICBwb3NpdGlvbjphYnNvbHV0ZTsKICAgcmlnaHQ6MTRweDsKICAgYm90dG9tOmNhbGMobWF4KDE2cHgsZW52KHNhZmUtYXJlYS1pbnNldC1ib3R0b20pKSArIDc2cHgpOwogICBkaXNwbGF5OmZsZXg7CiAgIGdhcDo2cHg7CiAgIHotaW5kZXg6NzsKIH0KIC5ib3R0b20gLmNvbnRyb2xzIC51aS1idG57CiAgIG1pbi1oZWlnaHQ6MzJweDsKICAgcGFkZGluZzo2cHggOXB4OwogICBib3JkZXItcmFkaXVzOjEwcHg7CiAgIGZvbnQtc2l6ZTo5cHg7CiAgIGJhY2tncm91bmQ6cmdiYSgxMCwxOCwzMSwuOTIpOwogfQp9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxkaXYgaWQ9ImFwcCI+CjxjYW52YXMgaWQ9ImdhbWUiPjwvY2FudmFzPgo8ZGl2IGNsYXNzPSJodWQiPgogPGRpdiBjbGFzcz0idG9wIj4KICA8ZGl2IGNsYXNzPSJicmFuZCI+U1RJQ0tNQU4gUlVOTkVSPHNwYW4+SFlQRVIgU1BFRUQgQkFUVExFPC9zcGFuPjwvZGl2PgogIDxkaXYgY2xhc3M9InN0YXRzIj4KICAgPGRpdiBjbGFzcz0ic3RhdCI+PHNtYWxsPlNDT1JFPC9zbWFsbD48c3Ryb25nIGlkPSJzY29yZSI+MDAwMDA8L3N0cm9uZz48L2Rpdj4KICAgPGRpdiBjbGFzcz0ic3RhdCI+PHNtYWxsPlNQRUVEPC9zbWFsbD48c3Ryb25nIGlkPSJzcGVlZCI+MS4weDwvc3Ryb25nPjwvZGl2PgogICA8ZGl2IGNsYXNzPSJzdGF0Ij48c21hbGw+TEVWRUw8L3NtYWxsPjxzdHJvbmcgaWQ9ImxldmVsIj4wMTwvc3Ryb25nPjwvZGl2PgogIDwvZGl2PgogPC9kaXY+CiA8ZGl2IGNsYXNzPSJib3R0b20iPgogIDxkaXYgY2xhc3M9InN0YXR1cyI+PGIgaWQ9InN0YXR1cyI+UkVBRFk8L2I+ICZidWxsOyA8c3BhbiBpZD0iaGludFN0YXR1cyI+UlVOICYgU1VSVklWRTwvc3Bhbj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjb250cm9scyI+PGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJ1aS1idG4iIGlkPSJzb3VuZEJ0biIgYXJpYS1sYWJlbD0iTWF0aWthbiBzdWFyYSIgYXJpYS1wcmVzc2VkPSJmYWxzZSI+PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTEgNSA2IDlIM3Y2aDNsNSA0VjVaIi8+PHBhdGggZD0iTTE1LjUgOC41YTUgNSAwIDAgMSAwIDdNMTguNSA1LjVhOSA5IDAgMCAxIDAgMTMiLz48L3N2Zz48c3Bhbj5TT1VORCBPTjwvc3Bhbj48L2J1dHRvbj48YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InVpLWJ0biIgaWQ9InBhdXNlQnRuIiBhcmlhLWxhYmVsPSJKZWRhIHBlcm1haW5hbiI+PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNOCA1djE0TTE2IDV2MTQiLz48L3N2Zz48c3Bhbj5QQVVTRTwvc3Bhbj48L2J1dHRvbj48L2Rpdj4KIDwvZGl2Pgo8L2Rpdj4KPGRpdiBpZD0iYmF0dGxlYmFyIiBjbGFzcz0iYmF0dGxlYmFyIGhpZGRlbiI+CiA8ZGl2IGNsYXNzPSJiYXJsaW5lIj48c3Bhbj5QTEFZRVI8L3NwYW4+PHNwYW4gaWQ9InBsYXllckhwVGV4dCI+MTAwIC8gMTAwIEhQPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9Im1ldGVyIHBsYXllciI+PGkgaWQ9InBsYXllckhwQmFyIj48L2k+PC9kaXY+CiA8ZGl2IGNsYXNzPSJiYXJsaW5lIj48c3BhbiBpZD0iZW5lbXlOYW1lIj5WT0lETElORzwvc3Bhbj48c3BhbiBpZD0iZW5lbXlIcFRleHQiPjYwIC8gNjAgSFA8L3NwYW4+PC9kaXY+PGRpdiBjbGFzcz0ibWV0ZXIiPjxpIGlkPSJlbmVteUhwQmFyIj48L2k+PC9kaXY+CiA8ZGl2IGNsYXNzPSJiYXR0bGVmb290Ij48c3Bhbj5USFJFQVQgPGIgaWQ9InRocmVhdCI+TE9XPC9iPjwvc3Bhbj48c3Bhbj5USU1FIDxiIGlkPSJ0aW1lciI+MjAuMHM8L2I+PC9zcGFuPjwvZGl2Pgo8L2Rpdj4KPGRpdiBjbGFzcz0idG91Y2giPgogPGRpdiBjbGFzcz0idG91Y2gtZ3JvdXAiPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzcz0idG91Y2gtYnRuIiBpZD0ianVtcEJ0biI+PHNwYW4gYXJpYS1oaWRkZW49InRydWUiPuKGkTwvc3Bhbj4gSlVNUDwvYnV0dG9uPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzcz0idG91Y2gtYnRuIiBpZD0iZHVja0J0biI+PHNwYW4gYXJpYS1oaWRkZW49InRydWUiPuKGkzwvc3Bhbj4gRFVDSzwvYnV0dG9uPjwvZGl2PgogPGRpdiBjbGFzcz0idG91Y2gtZ3JvdXAiPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzcz0idG91Y2gtYnRuIGF0dGFjayIgaWQ9ImF0dGFja0J0biI+PHNwYW4gYXJpYS1oaWRkZW49InRydWUiPuKalDwvc3Bhbj4gQVRUQUNLPC9idXR0b24+PC9kaXY+CjwvZGl2Pgo8ZGl2IGNsYXNzPSJvdmVybGF5IiBpZD0ic3RhcnRPdmVybGF5Ij48ZGl2IGNsYXNzPSJwYW5lbCI+PGRpdiBjbGFzcz0ia2lja2VyIj5FTkRMRVNTIFJVTk5FUiDCtyBNT05TVEVSIEFSRU5BPC9kaXY+PGgxPlNUSUNLTUFOPGJyPkhZUEVSIEJBVFRMRTwvaDE+PHA+TGFyaSBzZWphdWggbXVuZ2tpbiwgaGluZGFyaSByaW50YW5nYW4sIGxhbHUga2FsYWhrYW4gbW9uc3RlciBkZW5nYW4gc2VyYW5nYW4gcGVkYW5nLiBLYWxhaGthbiBzZXRpYXAgbW9uc3RlciB1bnR1ayBtZW1idWthIGxldmVsIGJlcmlrdXRueWEuPC9wPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzcz0icHJpbWFyeSIgaWQ9InN0YXJ0QnRuIj5TVEFSVCBHQU1FPC9idXR0b24+PHAgY2xhc3M9ImhpbnQgZGVza3RvcC1oaW50Ij5MRUZUIENMSUNLID0gSlVNUCDCtyBTUEFDRSAoSE9MRCkgPSBEVUNLIMK3IEVOVEVSID0gQVRUQUNLPC9wPjwvZGl2PjwvZGl2Pgo8ZGl2IGNsYXNzPSJvdmVybGF5IGhpZGRlbiIgaWQ9ImdhbWVPdmVyT3ZlcmxheSI+PGRpdiBjbGFzcz0icGFuZWwiPjxkaXYgY2xhc3M9ImtpY2tlciI+UlVOIEVOREVEPC9kaXY+PGgxPkdBTUUgT1ZFUjwvaDE+PHAgaWQ9ImdhbWVPdmVyVGV4dCI+S2FtdSB0ZXJrZW5hIHJpbnRhbmdhbi48L3A+PGJ1dHRvbiBjbGFzcz0icHJpbWFyeSIgaWQ9InJldHJ5QnRuIj5QTEFZIEFHQUlOPC9idXR0b24+PC9kaXY+PC9kaXY+CjxkaXYgY2xhc3M9Im92ZXJsYXkgaGlkZGVuIiBpZD0idmljdG9yeU92ZXJsYXkiPjxkaXYgY2xhc3M9InBhbmVsIj48ZGl2IGNsYXNzPSJraWNrZXIiPkJBVFRMRSBDTEVBUkVEPC9kaXY+PGgxPk1PTlNURVIgREVGRUFURUQ8L2gxPjxwIGlkPSJ2aWN0b3J5VGV4dCI+QXJlbmEgYmVyaWt1dG55YSBzdWRhaCB0ZXJidWthLjwvcD48YnV0dG9uIGNsYXNzPSJwcmltYXJ5IiBpZD0iY29udGludWVCdG4iPkNPTlRJTlVFIFJVTjwvYnV0dG9uPjwvZGl2PjwvZGl2Pgo8ZGl2IGNsYXNzPSJvdmVybGF5IGhpZGRlbiIgaWQ9InBhdXNlT3ZlcmxheSI+PGRpdiBjbGFzcz0icGFuZWwiPjxkaXYgY2xhc3M9ImtpY2tlciI+UEFVU0VEPC9kaXY+PGgxPlRBS0UgQSBCUkVBVEg8L2gxPjxwPlBlcm1haW5hbiBzZWRhbmcgZGlqZWRhLjwvcD48YnV0dG9uIGNsYXNzPSJwcmltYXJ5IiBpZD0icmVzdW1lQnRuIj48c3ZnIHZpZXdCb3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiIHN0eWxlPSJ3aWR0aDoxNnB4O2hlaWdodDoxNnB4O3ZlcnRpY2FsLWFsaWduOi0zcHg7bWFyZ2luLXJpZ2h0OjdweDtmaWxsOmN1cnJlbnRDb2xvciI+PHBhdGggZD0iTTcgNC44djE0LjRMMTkgMTIgNyA0LjhaIi8+PC9zdmc+UkVTVU1FPC9idXR0b24+PC9kaXY+PC9kaXY+CjwvZGl2Pgo8c2NyaXB0PgooKCk9PnsKJ3VzZSBzdHJpY3QnOwpjb25zdCAkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCksIGNhbnZhcz0kKCdnYW1lJyksY3R4PWNhbnZhcy5nZXRDb250ZXh0KCcyZCcpOwpsZXQgVz0wLEg9MCxkcHI9MSxncm91bmQ9MCxsYXN0PTAscmFmPTA7CmNvbnN0IHN0YXRlPXttb2RlOidpZGxlJyxzY29yZTowLGRpc3RhbmNlOjAsc3BlZWQ6MzkwLGxldmVsOjEsZGVmZWF0ZWQ6MCxzcGF3bjowLG5pZ2h0OjAsc2hha2U6MCxtdXRlZDpmYWxzZX07CmNvbnN0IHBsYXllcj17eDowLHk6MCx2eTowLHI6MTMscnVuOjAsanVtcDpmYWxzZSxkdWNrOmZhbHNlLGF0dGFjazowLGF0dGFja0Nvb2xkb3duOjAsZmxhc2g6MCxocDoxMDB9OwpsZXQgb2JzdGFjbGVzPVtdLHBhcnRpY2xlcz1bXSxlbmVteT1udWxsOwpjb25zdCBjbGFtcD0odixhLGIpPT5NYXRoLm1heChhLE1hdGgubWluKGIsdikpLHJhbmQ9KGEsYik9PmErTWF0aC5yYW5kb20oKSooYi1hKTsKZnVuY3Rpb24gcmVzaXplKCl7Y29uc3Qgcj1jYW52YXMuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7ZHByPU1hdGgubWluKGRldmljZVBpeGVsUmF0aW98fDEsMik7Vz1yLndpZHRoO0g9ci5oZWlnaHQ7Y2FudmFzLndpZHRoPU1hdGgucm91bmQoVypkcHIpO2NhbnZhcy5oZWlnaHQ9TWF0aC5yb3VuZChIKmRwcik7Y3R4LnNldFRyYW5zZm9ybShkcHIsMCwwLGRwciwwLDApO2dyb3VuZD1IKi43OTtpZighcGxheWVyLngpcGxheWVyLng9TWF0aC5tYXgoNzIsVyouMTcpO2lmKCFwbGF5ZXIuanVtcClwbGF5ZXIueT1ncm91bmQ7fQphZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLHJlc2l6ZSk7cmVzaXplKCk7CmZ1bmN0aW9uIHNldE1vZGUobW9kZSl7c3RhdGUubW9kZT1tb2RlOyQoJ3N0YXR1cycpLnRleHRDb250ZW50PSh7aWRsZTonTk9UIFNUQVJURUQnLHJ1bjonUlVOTklORycsYmF0dGxlOidCQVRUTEUnLG92ZXI6J0dBTUUgT1ZFUicsdmljdG9yeTonVklDVE9SWScscGF1c2VkOidQQVVTRUQnfSlbbW9kZV18fCdSRUFEWSc7JCgnaGludFN0YXR1cycpLnRleHRDb250ZW50PW1vZGU9PT0nYmF0dGxlJz8nREVGRUFUIFRIRSBNT05TVEVSJzonUlVOICYgU1VSVklWRSc7fQpmdW5jdGlvbiBodWQoKXsgJCgnc2NvcmUnKS50ZXh0Q29udGVudD1TdHJpbmcoTWF0aC5mbG9vcihzdGF0ZS5zY29yZSkpLnBhZFN0YXJ0KDUsJzAnKTskKCdzcGVlZCcpLnRleHRDb250ZW50PShzdGF0ZS5zcGVlZC8zOTApLnRvRml4ZWQoMSkrJ3gnOyQoJ2xldmVsJykudGV4dENvbnRlbnQ9U3RyaW5nKHN0YXRlLmxldmVsKS5wYWRTdGFydCgyLCcwJyk7IH0KZnVuY3Rpb24gc2hvdyhpZCl7JChpZCkuY2xhc3NMaXN0LnJlbW92ZSgnaGlkZGVuJyl9ZnVuY3Rpb24gaGlkZShpZCl7JChpZCkuY2xhc3NMaXN0LmFkZCgnaGlkZGVuJyl9CmZ1bmN0aW9uIHNvdW5kKGZyZXE9NDQwLGR1cj0uMDgpe2lmKHN0YXRlLm11dGVkKXJldHVybjt0cnl7Y29uc3QgYT1uZXcgQXVkaW9Db250ZXh0KCksbz1hLmNyZWF0ZU9zY2lsbGF0b3IoKSxnPWEuY3JlYXRlR2FpbigpO28uZnJlcXVlbmN5LnZhbHVlPWZyZXE7by50eXBlPSdzaW5lJztnLmdhaW4uc2V0VmFsdWVBdFRpbWUoLjA0NSxhLmN1cnJlbnRUaW1lKTtnLmdhaW4uZXhwb25lbnRpYWxSYW1wVG9WYWx1ZUF0VGltZSguMDAxLGEuY3VycmVudFRpbWUrZHVyKTtvLmNvbm5lY3QoZyk7Zy5jb25uZWN0KGEuZGVzdGluYXRpb24pO28uc3RhcnQoKTtvLnN0b3AoYS5jdXJyZW50VGltZStkdXIpO28ub25lbmRlZD0oKT0+YS5jbG9zZSgpfWNhdGNoKGUpe319CmZ1bmN0aW9uIHJlc2V0KCl7aGlkZSgnc3RhcnRPdmVybGF5Jyk7c3RhdGUuc2NvcmU9MDtzdGF0ZS5kaXN0YW5jZT0wO3N0YXRlLnNwZWVkPTM5MDtzdGF0ZS5sZXZlbD0xO3N0YXRlLmRlZmVhdGVkPTA7c3RhdGUuc3Bhd249Ljg7c3RhdGUuc2hha2U9MDtwbGF5ZXIuaHA9MTAwO3BsYXllci52eT0wO3BsYXllci5qdW1wPWZhbHNlO3BsYXllci5kdWNrPWZhbHNlO3BsYXllci5ydW49MDtwbGF5ZXIuYXR0YWNrPTA7cGxheWVyLmF0dGFja0Nvb2xkb3duPTA7cGxheWVyLmZsYXNoPTA7cGxheWVyLnk9Z3JvdW5kO29ic3RhY2xlcz1bXTtwYXJ0aWNsZXM9W107ZW5lbXk9bnVsbDtoaWRlKCdnYW1lT3Zlck92ZXJsYXknKTtoaWRlKCd2aWN0b3J5T3ZlcmxheScpO2hpZGUoJ3BhdXNlT3ZlcmxheScpO2hpZGUoJ2JhdHRsZWJhcicpO2h1ZCgpO3NldE1vZGUoJ3J1bicpO30KZnVuY3Rpb24gc3RhcnQoKXsKIGlmKHN0YXRlLm1vZGU9PT0ncnVuJ3x8c3RhdGUubW9kZT09PSdiYXR0bGUnKXJldHVybjsKIHJlc2V0KCk7CiBsYXN0PXBlcmZvcm1hbmNlLm5vdygpOwogLy8gU2VjdXJlZCBieSBIcHkgR2hhbmRoaXMgQ29tbXVuaXR5Cn0KZnVuY3Rpb24gZ2FtZU92ZXIocmVhc29uKXtpZihzdGF0ZS5tb2RlPT09J292ZXInKXJldHVybjtzZXRNb2RlKCdvdmVyJyk7JCgnZ2FtZU92ZXJUZXh0JykudGV4dENvbnRlbnQ9cmVhc29uO3Nob3coJ2dhbWVPdmVyT3ZlcmxheScpO2hpZGUoJ2JhdHRsZWJhcicpO3NvdW5kKDEzMCwuMjUpfQpmdW5jdGlvbiBqdW1wKCl7aWYoc3RhdGUubW9kZSE9PSdydW4nfHxwbGF5ZXIuanVtcHx8cGxheWVyLmR1Y2spcmV0dXJuO3BsYXllci52eT0tNzkwO3BsYXllci5qdW1wPXRydWU7c291bmQoNTIwKX0KZnVuY3Rpb24gZHVjayhvbil7aWYoc3RhdGUubW9kZT09PSdydW4nKXBsYXllci5kdWNrPW9ufQpmdW5jdGlvbiBzbGFzaCgpe2lmKHN0YXRlLm1vZGUhPT0nYmF0dGxlJ3x8IWVuZW15fHxwbGF5ZXIuYXR0YWNrQ29vbGRvd24+MClyZXR1cm47cGxheWVyLmF0dGFjaz0uMjM7cGxheWVyLmF0dGFja0Nvb2xkb3duPS40Mztjb25zdCBkeD1lbmVteS54LXBsYXllci54O2NvbnN0IHJhbmdlPVc8NjAwP01hdGgubWluKDE5MCxXKi40Mik6MjE1O2lmKGR4PjAmJmR4PD1yYW5nZSl7Y29uc3QgZGFtYWdlPTI4K01hdGgubWluKDEyLHN0YXRlLmRlZmVhdGVkKjIpO2VuZW15LmhwPU1hdGgubWF4KDAsZW5lbXkuaHAtZGFtYWdlKTtlbmVteS5mbGFzaD0uMTg7YnVyc3QoZW5lbXkueC0xMixncm91bmQtNzIsJyNmZjdjYTInLDE0KTtzdGF0ZS5zaGFrZT00O3NvdW5kKDY4MCwuMTIpO3VwZGF0ZUJhdHRsZUh1ZCgpO2lmKGVuZW15LmhwPD0wKXdpbkJhdHRsZSgpO31lbHNlIHNvdW5kKDI0MCwuMDUpO30KZnVuY3Rpb24gc3RhcnRCYXR0bGUoKXtvYnN0YWNsZXM9W107cGxheWVyLmR1Y2s9ZmFsc2U7ZW5lbXk9e3g6TWF0aC5taW4oVy00OCxwbGF5ZXIueCtNYXRoLm1pbigxNTUsVyouMzIpKSxocDo2MCtzdGF0ZS5sZXZlbCoxOCxtYXg6NjArc3RhdGUubGV2ZWwqMTgsbmFtZTpbJ1ZPSURMSU5HJywnQ1JJTVNPTiBXUkFJVEgnLCdOSUdIVCBTVEFMS0VSJywnQUJZU1MgR1VBUkQnXVtNYXRoLm1pbihzdGF0ZS5sZXZlbC0xLDMpXSxmbGFzaDowLHRpbWVyOjIyK01hdGgubWluKHN0YXRlLmxldmVsKjEuNSw4KX07c2V0TW9kZSgnYmF0dGxlJyk7c2hvdygnYmF0dGxlYmFyJyk7dXBkYXRlQmF0dGxlSHVkKCk7c291bmQoMzYwLC4yKX0KZnVuY3Rpb24gdXBkYXRlQmF0dGxlSHVkKCl7aWYoIWVuZW15KXJldHVybjskKCdwbGF5ZXJIcFRleHQnKS50ZXh0Q29udGVudD1wbGF5ZXIuaHArJyAvIDEwMCBIUCc7JCgncGxheWVySHBCYXInKS5zdHlsZS53aWR0aD1wbGF5ZXIuaHArJyUnOyQoJ2VuZW15TmFtZScpLnRleHRDb250ZW50PWVuZW15Lm5hbWU7JCgnZW5lbXlIcFRleHQnKS50ZXh0Q29udGVudD1NYXRoLmNlaWwoZW5lbXkuaHApKycgLyAnK2VuZW15Lm1heCsnIEhQJzskKCdlbmVteUhwQmFyJykuc3R5bGUud2lkdGg9KGVuZW15LmhwL2VuZW15Lm1heCoxMDApKyclJzskKCd0aHJlYXQnKS50ZXh0Q29udGVudD1zdGF0ZS5sZXZlbDwzPydMT1cnOnN0YXRlLmxldmVsPDY/J01JRCc6J0hJR0gnOyQoJ3RpbWVyJykudGV4dENvbnRlbnQ9ZW5lbXkudGltZXIudG9GaXhlZCgxKSsncyd9CmZ1bmN0aW9uIHdpbkJhdHRsZSgpe2lmKCFlbmVteSlyZXR1cm47c3RhdGUuZGVmZWF0ZWQrKztzdGF0ZS5zY29yZSs9NTAwK3N0YXRlLmxldmVsKjEwMDtlbmVteT1udWxsO3NldE1vZGUoJ3ZpY3RvcnknKTtoaWRlKCdiYXR0bGViYXInKTskKCd2aWN0b3J5VGV4dCcpLnRleHRDb250ZW50PSdNb25zdGVyIGJlcmhhc2lsIGRpa2FsYWhrYW4uIFRvdGFsIG1vbnN0ZXI6ICcrc3RhdGUuZGVmZWF0ZWQrJy4gTGFuanV0a2FuIHVudHVrIG1lbmdoYWRhcGkgbW9uc3RlciBsZXZlbCAnKyhzdGF0ZS5sZXZlbCsxKSsnLic7c2hvdygndmljdG9yeU92ZXJsYXknKTtzb3VuZCg4MjAsLjI1KTtodWQoKX0KZnVuY3Rpb24gY29udGludWVSdW4oKXtzdGF0ZS5sZXZlbCsrO3N0YXRlLnNwZWVkPTM5MCtNYXRoLm1pbihzdGF0ZS5sZXZlbCoxMiwxMzApO3N0YXRlLnNwYXduPTEuMTtwbGF5ZXIuaHA9MTAwO2hpZGUoJ3ZpY3RvcnlPdmVybGF5Jyk7c2V0TW9kZSgncnVuJyk7aHVkKCl9CmZ1bmN0aW9uIGJ1cnN0KHgseSxjb2xvcixuKXtmb3IobGV0IGk9MDtpPG47aSsrKXBhcnRpY2xlcy5wdXNoKHt4LHksdng6cmFuZCgtMTgwLDE4MCksdnk6cmFuZCgtMjEwLDYwKSxsaWZlOnJhbmQoLjI1LC42KSxtYXg6LjYsY29sb3J9KX0KZnVuY3Rpb24gdXBkYXRlKGR0KXtpZihzdGF0ZS5tb2RlPT09J3J1bicpe3N0YXRlLmRpc3RhbmNlKz1zdGF0ZS5zcGVlZCpkdDtzdGF0ZS5zY29yZSs9ZHQqMTI7c3RhdGUuc3BlZWQ9TWF0aC5taW4oMTEyMCwzOTArc3RhdGUuZGlzdGFuY2UqLjAxOCtzdGF0ZS5sZXZlbCoxMik7cGxheWVyLnJ1bis9ZHQqc3RhdGUuc3BlZWQvNzg7cGxheWVyLmF0dGFja0Nvb2xkb3duPU1hdGgubWF4KDAscGxheWVyLmF0dGFja0Nvb2xkb3duLWR0KTtwbGF5ZXIuYXR0YWNrPU1hdGgubWF4KDAscGxheWVyLmF0dGFjay1kdCk7cGxheWVyLmZsYXNoPU1hdGgubWF4KDAscGxheWVyLmZsYXNoLWR0KTsKIGlmKHBsYXllci5qdW1wKXtwbGF5ZXIudnkrPTE5MDAqZHQ7cGxheWVyLnkrPXBsYXllci52eSpkdDtpZihwbGF5ZXIueT49Z3JvdW5kKXtwbGF5ZXIueT1ncm91bmQ7cGxheWVyLnZ5PTA7cGxheWVyLmp1bXA9ZmFsc2U7fX0KIHN0YXRlLnNwYXduLT1kdDtpZihzdGF0ZS5zcGF3bjw9MCl7Y29uc3QgaD1yYW5kKDM2LDYzKSx3PXJhbmQoMjMsMzYpO29ic3RhY2xlcy5wdXNoKHt4OlcrMzAsdyxofSk7c3RhdGUuc3Bhd249cmFuZCgxLjA1LDEuNTUpKk1hdGgubWF4KC41OCw0NzAvc3RhdGUuc3BlZWQpO30KIGZvcihjb25zdCBvIG9mIG9ic3RhY2xlcyl7by54LT1zdGF0ZS5zcGVlZCpkdDtjb25zdCBweD1wbGF5ZXIueCxweT1wbGF5ZXIueTtjb25zdCBwbGF5ZXJCb3R0b209cGxheWVyLmR1Y2s/Z3JvdW5kLTE0OnB5LTQ7Y29uc3QgcGxheWVyVG9wPXBsYXllci5kdWNrP2dyb3VuZC0zNDpweS02ODtjb25zdCBveD1vLngsb3k9Z3JvdW5kLW8uaDtpZihweCsxOT5veCYmcHgtMTI8b3grby53JiZwbGF5ZXJCb3R0b20+b3kmJnBsYXllclRvcDxncm91bmQpe2dhbWVPdmVyKCdTdGlja21hbiBtZW5hYnJhayByaW50YW5nYW4uIFRla2FuIFBMQVkgQUdBSU4gdW50dWsgbWVtdWxhaSBkYXJpIGF3YWwuJyk7YnJlYWs7fX0KIG9ic3RhY2xlcz1vYnN0YWNsZXMuZmlsdGVyKG89Pm8ueCtvLnc+LTMwKTsKIGlmKHN0YXRlLnNjb3JlPj05MDAmJnN0YXRlLmRlZmVhdGVkPT09MHx8c3RhdGUuc2NvcmU+PTkwMCtzdGF0ZS5kZWZlYXRlZCo3MDAmJnN0YXRlLnNjb3JlPjkwMCl7c3RhcnRCYXR0bGUoKTt9CiB9ZWxzZSBpZihzdGF0ZS5tb2RlPT09J2JhdHRsZScpe3BsYXllci5hdHRhY2tDb29sZG93bj1NYXRoLm1heCgwLHBsYXllci5hdHRhY2tDb29sZG93bi1kdCk7cGxheWVyLmF0dGFjaz1NYXRoLm1heCgwLHBsYXllci5hdHRhY2stZHQpO2VuZW15LmZsYXNoPU1hdGgubWF4KDAsZW5lbXkuZmxhc2gtZHQpO2VuZW15LnRpbWVyLT1kdDtpZihlbmVteS50aW1lcjw9MCl7cGxheWVyLmhwPTA7dXBkYXRlQmF0dGxlSHVkKCk7Z2FtZU92ZXIoJ1dha3R1IHBlcnRhcnVuZ2FuIGhhYmlzLiBNb25zdGVyIGJlbHVtIGJlcmhhc2lsIGRpa2FsYWhrYW4uJyk7cmV0dXJuO311cGRhdGVCYXR0bGVIdWQoKTt9CiBmb3IoY29uc3QgcCBvZiBwYXJ0aWNsZXMpe3AueCs9cC52eCpkdDtwLnkrPXAudnkqZHQ7cC52eSs9NTAwKmR0O3AubGlmZS09ZHQ7fXBhcnRpY2xlcz1wYXJ0aWNsZXMuZmlsdGVyKHA9PnAubGlmZT4wKTtzdGF0ZS5zaGFrZT1NYXRoLm1heCgwLHN0YXRlLnNoYWtlLWR0KjE4KTtodWQoKTt9CmZ1bmN0aW9uIHJvdW5kZWQoeCx5LHcsaCxyKXtjdHguYmVnaW5QYXRoKCk7Y3R4LnJvdW5kUmVjdCh4LHksdyxoLHIpfQpmdW5jdGlvbiBkcmF3QmFja2dyb3VuZCh0KXtjb25zdCBuaWdodD0oTWF0aC5zaW4odCouMDAwMDM1KSsxKS8yO2NvbnN0IHNreT1jdHguY3JlYXRlTGluZWFyR3JhZGllbnQoMCwwLDAsSCk7c2t5LmFkZENvbG9yU3RvcCgwLGByZ2IoJHtNYXRoLnJvdW5kKDMxLTEyKm5pZ2h0KX0sJHtNYXRoLnJvdW5kKDU1LTIwKm5pZ2h0KX0sJHtNYXRoLnJvdW5kKDgyLTE3Km5pZ2h0KX0pYCk7c2t5LmFkZENvbG9yU3RvcCgxLGByZ2IoJHtNYXRoLnJvdW5kKDc1LTMyKm5pZ2h0KX0sJHtNYXRoLnJvdW5kKDkxLTI0Km5pZ2h0KX0sJHtNYXRoLnJvdW5kKDExMS0xNSpuaWdodCl9KWApO2N0eC5maWxsU3R5bGU9c2t5O2N0eC5maWxsUmVjdCgwLDAsVyxIKTsKIGNvbnN0IHN4PVcqLjc4LHN5PUgqLjI7Y3R4Lmdsb2JhbEFscGhhPS43NTtjdHguZmlsbFN0eWxlPW5pZ2h0Pi41PycjZjBmM2ZmJzonI2ZmZDU4Yic7Y3R4LmJlZ2luUGF0aCgpO2N0eC5hcmMoc3gsc3ksMjUsMCxNYXRoLlBJKjIpO2N0eC5maWxsKCk7Y3R4Lmdsb2JhbEFscGhhPTE7CiBmb3IobGV0IGk9MDtpPDMwO2krKyl7Y29uc3QgeD0oaSoxMzctc3RhdGUuZGlzdGFuY2UqLjA0KSUgKFcrMzApLHk9MzUrKGkqNzElKEgqLjQ4KSk7Y3R4LmZpbGxTdHlsZT0nI2ZmZmZmZic7Y3R4Lmdsb2JhbEFscGhhPS4wOCsoaSUzKSouMDQ7Y3R4LmZpbGxSZWN0KHg8MD94K1c6eCx5LDIsMik7fWN0eC5nbG9iYWxBbHBoYT0xOwogY3R4LmZpbGxTdHlsZT0nIzE4MjUzNyc7Y3R4LmJlZ2luUGF0aCgpO2N0eC5tb3ZlVG8oMCxIKi42OSk7Zm9yKGxldCB4PTA7eDw9VysxMDt4Kz0yMCljdHgubGluZVRvKHgsSCouNjkrTWF0aC5zaW4oeCouMDA5K3N0YXRlLmRpc3RhbmNlKi4wMDA4KSoxMik7Y3R4LmxpbmVUbyhXLEgpO2N0eC5saW5lVG8oMCxIKTtjdHguZmlsbCgpOwogY3R4LmZpbGxTdHlsZT0nIzI2M2M0YSc7Y3R4LmZpbGxSZWN0KDAsZ3JvdW5kLFcsSC1ncm91bmQpO2N0eC5maWxsU3R5bGU9JyM2MmU4ZjInO2N0eC5nbG9iYWxBbHBoYT0uNTU7Y3R4LmZpbGxSZWN0KDAsZ3JvdW5kLFcsMik7Y3R4Lmdsb2JhbEFscGhhPTE7CiBjdHguc3Ryb2tlU3R5bGU9JyNmZmZmZmYyMCc7Y3R4LmxpbmVXaWR0aD0yO2N0eC5zZXRMaW5lRGFzaChbMjQsMjZdKTtjdHgubGluZURhc2hPZmZzZXQ9LXN0YXRlLmRpc3RhbmNlKi40NTtjdHguYmVnaW5QYXRoKCk7Y3R4Lm1vdmVUbygwLGdyb3VuZCszMCk7Y3R4LmxpbmVUbyhXLGdyb3VuZCszMCk7Y3R4LnN0cm9rZSgpO2N0eC5zZXRMaW5lRGFzaChbXSk7Cn0KZnVuY3Rpb24gZHJhd1N0aWNrbWFuKCl7Y29uc3QgeD1wbGF5ZXIueCx5PXBsYXllci55O2N0eC5zYXZlKCk7Y3R4LnRyYW5zbGF0ZSh4LHkpO2N0eC5saW5lQ2FwPSdyb3VuZCc7Y3R4LmxpbmVKb2luPSdyb3VuZCc7Y3R4LnN0cm9rZVN0eWxlPXBsYXllci5mbGFzaD8nI2ZmNmE4ZCc6JyNmNGY3ZmYnO2N0eC5maWxsU3R5bGU9Y3R4LnN0cm9rZVN0eWxlO2N0eC5saW5lV2lkdGg9NTsKIC8vIFNlY3VyZWQgYnkgSHB5IEdoYW5kaGlzIENvbW11bml0eQogY3R4LnNhdmUoKTtjdHguZ2xvYmFsQWxwaGE9cGxheWVyLmp1bXA/TWF0aC5tYXgoLjEyLC4yOC0oZ3JvdW5kLXkpLzUwMCk6LjMyO2N0eC5maWxsU3R5bGU9JyMwNzExMWMnO2N0eC5iZWdpblBhdGgoKTtjdHguZWxsaXBzZSgwLDQscGxheWVyLmp1bXA/TWF0aC5tYXgoMTAsMjItKGdyb3VuZC15KSouMDI1KToyMiw1LDAsMCxNYXRoLlBJKjIpO2N0eC5maWxsKCk7Y3R4LnJlc3RvcmUoKTsKIGlmKHBsYXllci5kdWNrKXtjdHguYmVnaW5QYXRoKCk7Y3R4LmFyYygwLC0zMCwxMSwwLE1hdGguUEkqMik7Y3R4LmZpbGwoKTtjdHguYmVnaW5QYXRoKCk7Y3R4Lm1vdmVUbygwLC0xOCk7Y3R4LmxpbmVUbygxMCwtOCk7Y3R4LmxpbmVUbygyNSwtNyk7Y3R4Lm1vdmVUbyg3LC05KTtjdHgubGluZVRvKC04LC0yKTtjdHgubW92ZVRvKDE0LC04KTtjdHgubGluZVRvKDI1LDApO2N0eC5zdHJva2UoKTt9CiBlbHNle2N0eC5iZWdpblBhdGgoKTtjdHguYXJjKDAsLTY4LDEyLDAsTWF0aC5QSSoyKTtjdHguZmlsbCgpO2N0eC5iZWdpblBhdGgoKTtjdHgubW92ZVRvKDAsLTU1KTtjdHgubGluZVRvKDAsLTI1KTtjb25zdCBzd2luZz1NYXRoLnNpbihwbGF5ZXIucnVuKSoxMztjdHgubW92ZVRvKDAsLTQ5KTtjdHgubGluZVRvKC0xMitzd2luZyouMzUsLTM0KTtjdHgubW92ZVRvKDAsLTQ5KTtjdHgubGluZVRvKDEzLXN3aW5nKi4zNSwtMzUpO2N0eC5tb3ZlVG8oMCwtMjUpO2N0eC5saW5lVG8oLTEwK3N3aW5nLC0yKTtjdHgubW92ZVRvKDAsLTI1KTtjdHgubGluZVRvKDEwLXN3aW5nLC0yKTtjdHguc3Ryb2tlKCk7fQogaWYocGxheWVyLmF0dGFjaz4wKXtjdHguc3Ryb2tlU3R5bGU9JyNhOGY3ZmYnO2N0eC5saW5lV2lkdGg9NDtjdHguc2hhZG93Q29sb3I9JyM2MmU4ZjInO2N0eC5zaGFkb3dCbHVyPTE2O2N0eC5iZWdpblBhdGgoKTtjdHgubW92ZVRvKDksLTQ4KTtjdHgubGluZVRvKDQyLC03NSk7Y3R4LnN0cm9rZSgpO2N0eC5zdHJva2VTdHlsZT0nI2ZmZmZmZic7Y3R4LmxpbmVXaWR0aD0yO2N0eC5iZWdpblBhdGgoKTtjdHguYXJjKDI3LC01NCwzMCwtLjksLjU1KTtjdHguc3Ryb2tlKCk7fQogY3R4LnJlc3RvcmUoKTt9CmZ1bmN0aW9uIGRyYXdDYWN0dXMobyl7Y3R4LnNhdmUoKTtjdHgudHJhbnNsYXRlKG8ueCxncm91bmQtby5oKTtjdHguZmlsbFN0eWxlPScjNzVkNmE1Jztyb3VuZGVkKDQsMCxvLnctOCxvLmgsOCk7Y3R4LmZpbGwoKTtjdHguZmlsbFJlY3QoLTQsby5oKi4zOCwxMCw4KTtjdHguZmlsbFJlY3Qoby53LTYsby5oKi41NSwxMCw4KTtjdHgucmVzdG9yZSgpfQpmdW5jdGlvbiBkcmF3RW5lbXkoKXtpZighZW5lbXkpcmV0dXJuO2NvbnN0IHg9ZW5lbXkueCx5PWdyb3VuZC0xNDtjdHguc2F2ZSgpO2N0eC50cmFuc2xhdGUoeCx5KTtjdHguc2hhZG93Q29sb3I9JyNmZjU1N2YnO2N0eC5zaGFkb3dCbHVyPWVuZW15LmZsYXNoPzI4OjE1O2N0eC5maWxsU3R5bGU9ZW5lbXkuZmxhc2g/JyNmZmYwZjUnOicjYTMzYzY4JztjdHguc3Ryb2tlU3R5bGU9JyNmZjcxOWInO2N0eC5saW5lV2lkdGg9MztjdHguYmVnaW5QYXRoKCk7Y3R4Lm1vdmVUbygtMzQsLTYyKTtjdHgubGluZVRvKC00NCwtOTkpO2N0eC5saW5lVG8oLTEyLC03OCk7Y3R4LmxpbmVUbygyNSwtODIpO2N0eC5saW5lVG8oNDIsLTEwNSk7Y3R4LmxpbmVUbygzOCwtNjEpO2N0eC5saW5lVG8oMzAsLTEwKTtjdHgubGluZVRvKDAsNSk7Y3R4LmxpbmVUbygtMzAsLTEwKTtjdHguY2xvc2VQYXRoKCk7Y3R4LmZpbGwoKTtjdHguc3Ryb2tlKCk7Y3R4LnNoYWRvd0JsdXI9MDtjdHguZmlsbFN0eWxlPScjZmZkNjZkJztjdHguYmVnaW5QYXRoKCk7Y3R4LmFyYygtMTIsLTYxLDUsMCw3KTtjdHguYXJjKDEzLC02MSw1LDAsNyk7Y3R4LmZpbGwoKTtjdHguc3Ryb2tlU3R5bGU9JyNmZmQxZGYnO2N0eC5saW5lV2lkdGg9NDtjdHguYmVnaW5QYXRoKCk7Y3R4Lm1vdmVUbygtOCwtMzQpO2N0eC5saW5lVG8oMTAsLTM0KTtjdHguc3Ryb2tlKCk7Y3R4LnJlc3RvcmUoKTsKIGNvbnN0IGJ3PTEwNCxieD14LWJ3LzIsYnk9Z3JvdW5kLTE0NTtjdHguZmlsbFN0eWxlPScjMDkxMTFlJztyb3VuZGVkKGJ4LGJ5LGJ3LDI1LDcpO2N0eC5maWxsKCk7Y3R4LnN0cm9rZVN0eWxlPScjZmZmZmZmNTUnO2N0eC5zdHJva2UoKTtjdHguZmlsbFN0eWxlPScjZmZmJztjdHguZm9udD0nOTAwIDlweCBzeXN0ZW0tdWknO2N0eC50ZXh0QWxpZ249J2NlbnRlcic7Y3R4LmZpbGxUZXh0KGVuZW15Lm5hbWUrJyAgJytNYXRoLmNlaWwoZW5lbXkuaHApKycvJytlbmVteS5tYXgseCxieSsxMCk7Y3R4LmZpbGxTdHlsZT0nI2ZmNjQ4Yyc7cm91bmRlZChieCs1LGJ5KzE1LChidy0xMCkqZW5lbXkuaHAvZW5lbXkubWF4LDUsMyk7Y3R4LmZpbGwoKTt9CmZ1bmN0aW9uIGRyYXcoKXtjdHguc2F2ZSgpO2lmKHN0YXRlLnNoYWtlPjApY3R4LnRyYW5zbGF0ZShyYW5kKC1zdGF0ZS5zaGFrZSxzdGF0ZS5zaGFrZSkscmFuZCgtc3RhdGUuc2hha2Usc3RhdGUuc2hha2UpKTtkcmF3QmFja2dyb3VuZChwZXJmb3JtYW5jZS5ub3coKSk7Zm9yKGNvbnN0IG8gb2Ygb2JzdGFjbGVzKWRyYXdDYWN0dXMobyk7ZHJhd1N0aWNrbWFuKCk7ZHJhd0VuZW15KCk7Zm9yKGNvbnN0IHAgb2YgcGFydGljbGVzKXtjdHguZ2xvYmFsQWxwaGE9Y2xhbXAocC5saWZlL3AubWF4LDAsMSk7Y3R4LmZpbGxTdHlsZT1wLmNvbG9yO2N0eC5iZWdpblBhdGgoKTtjdHguYXJjKHAueCxwLnksMywwLDcpO2N0eC5maWxsKCk7fWN0eC5nbG9iYWxBbHBoYT0xO2N0eC5yZXN0b3JlKCk7fQpmdW5jdGlvbiBsb29wKG5vdyl7Y29uc3QgZHQ9TWF0aC5taW4oKG5vdy1sYXN0KS8xMDAwLC4wMzMpO2xhc3Q9bm93O2lmKHN0YXRlLm1vZGU9PT0ncnVuJ3x8c3RhdGUubW9kZT09PSdiYXR0bGUnKXVwZGF0ZShkdCk7ZHJhdygpO3JhZj1yZXF1ZXN0QW5pbWF0aW9uRnJhbWUobG9vcCl9CmNvbnN0IHN0YXJ0QnV0dG9uPSQoJ3N0YXJ0QnRuJyk7CnN0YXJ0QnV0dG9uLnR5cGU9J2J1dHRvbic7CnN0YXJ0QnV0dG9uLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxlPT57ZS5wcmV2ZW50RGVmYXVsdCgpO2Uuc3RvcFByb3BhZ2F0aW9uKCk7c3RhcnQoKX0pOwpzdGFydEJ1dHRvbi5hZGRFdmVudExpc3RlbmVyKCdwb2ludGVydXAnLGU9PntpZihlLnBvaW50ZXJUeXBlPT09J3RvdWNoJyl7ZS5wcmV2ZW50RGVmYXVsdCgpO2Uuc3RvcFByb3BhZ2F0aW9uKCk7c3RhcnQoKX19KTsKCiQoJ3JldHJ5QnRuJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLGU9PntlLnByZXZlbnREZWZhdWx0KCk7c3RhcnQoKX0pOwokKCdjb250aW51ZUJ0bicpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxlPT57ZS5wcmV2ZW50RGVmYXVsdCgpO2NvbnRpbnVlUnVuKCl9KTsKJCgncGF1c2VCdG4nKS5vbmNsaWNrPSgpPT57aWYoc3RhdGUubW9kZT09PSdydW4nfHxzdGF0ZS5tb2RlPT09J2JhdHRsZScpe3N0YXRlLnByZXZpb3VzPXN0YXRlLm1vZGU7c2V0TW9kZSgncGF1c2VkJyk7c2hvdygncGF1c2VPdmVybGF5Jyk7JCgncGF1c2VCdG4nKS5zZXRBdHRyaWJ1dGUoJ2FyaWEtbGFiZWwnLCdQZXJtYWluYW4gZGlqZWRhJyl9fTsKJCgncmVzdW1lQnRuJykub25jbGljaz0oKT0+e2hpZGUoJ3BhdXNlT3ZlcmxheScpO3NldE1vZGUoc3RhdGUucHJldmlvdXN8fCdydW4nKTtsYXN0PXBlcmZvcm1hbmNlLm5vdygpOyQoJ3BhdXNlQnRuJykuc2V0QXR0cmlidXRlKCdhcmlhLWxhYmVsJywnSmVkYSBwZXJtYWluYW4nKX07CiQoJ3NvdW5kQnRuJykub25jbGljaz0oKT0+e3N0YXRlLm11dGVkPSFzdGF0ZS5tdXRlZDtjb25zdCBiPSQoJ3NvdW5kQnRuJyk7Yi5zZXRBdHRyaWJ1dGUoJ2FyaWEtcHJlc3NlZCcsU3RyaW5nKHN0YXRlLm11dGVkKSk7Yi5zZXRBdHRyaWJ1dGUoJ2FyaWEtbGFiZWwnLHN0YXRlLm11dGVkPydBa3RpZmthbiBzdWFyYSc6J01hdGlrYW4gc3VhcmEnKTtiLmlubmVySFRNTD1zdGF0ZS5tdXRlZD8nPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTEgNSA2IDlIM3Y2aDNsNSA0VjVaIi8+PHBhdGggZD0ibTE2IDkgNSA2bTAtNi01IDYiLz48L3N2Zz48c3Bhbj5TT1VORCBPRkY8L3NwYW4+JzonPHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTEgNSA2IDlIM3Y2aDNsNSA0VjVaIi8+PHBhdGggZD0iTTE1LjUgOC41YTUgNSAwIDAgMSAwIDdNMTguNSA1LjVhOSA5IDAgMCAxIDAgMTMiLz48L3N2Zz48c3Bhbj5TT1VORCBPTjwvc3Bhbj4nfTsKJCgnanVtcEJ0bicpLm9uY29udGV4dG1lbnU9ZT0+ZS5wcmV2ZW50RGVmYXVsdCgpOyQoJ2R1Y2tCdG4nKS5vbmNvbnRleHRtZW51PWU9PmUucHJldmVudERlZmF1bHQoKTskKCdhdHRhY2tCdG4nKS5vbmNvbnRleHRtZW51PWU9PmUucHJldmVudERlZmF1bHQoKTsKJCgnanVtcEJ0bicpLm9ucG9pbnRlcmRvd249ZT0+e2UucHJldmVudERlZmF1bHQoKTtqdW1wKCl9OwokKCdkdWNrQnRuJykub25wb2ludGVyZG93bj1lPT57ZS5wcmV2ZW50RGVmYXVsdCgpO2R1Y2sodHJ1ZSl9OwokKCdkdWNrQnRuJykub25wb2ludGVydXA9JCgnZHVja0J0bicpLm9ucG9pbnRlcmNhbmNlbD0kKCdkdWNrQnRuJykub25wb2ludGVybGVhdmU9KCk9PmR1Y2soZmFsc2UpOwokKCdhdHRhY2tCdG4nKS5vbnBvaW50ZXJkb3duPWU9PntlLnByZXZlbnREZWZhdWx0KCk7c2xhc2goKX07CmFkZEV2ZW50TGlzdGVuZXIoJ2tleWRvd24nLGU9PnsKIGlmKGUuY29kZT09PSdTcGFjZScpe2UucHJldmVudERlZmF1bHQoKTtkdWNrKHRydWUpfQogaWYoZS5jb2RlPT09J0VudGVyJyl7ZS5wcmV2ZW50RGVmYXVsdCgpO3NsYXNoKCl9CiBpZihlLmNvZGU9PT0nRXNjYXBlJyYmc3RhdGUubW9kZT09PSdwYXVzZWQnKSQoJ3Jlc3VtZUJ0bicpLmNsaWNrKCkKfSk7CmFkZEV2ZW50TGlzdGVuZXIoJ2tleXVwJyxlPT57aWYoZS5jb2RlPT09J1NwYWNlJylkdWNrKGZhbHNlKX0pOwpjYW52YXMuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcmRvd24nLGU9PntpZihlLmJ1dHRvbj09PTApe2UucHJldmVudERlZmF1bHQoKTtqdW1wKCl9fSk7CgpzZXRNb2RlKCdpZGxlJyk7aHVkKCk7bGFzdD1wZXJmb3JtYW5jZS5ub3coKTtzaG93KCdzdGFydE92ZXJsYXknKTtkcmF3KCk7cmFmPXJlcXVlc3RBbmltYXRpb25GcmFtZShsb29wKTsKfSkoKTsKPC9zY3JpcHQ+Cgo8c2NyaXB0IGlkPSJocHktYXV0by1zdGFydCI+CndpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJywgZnVuY3Rpb24gKCkgewogIGNvbnN0IHN0YXJ0QnV0dG9uID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0YXJ0QnRuJyk7CiAgaWYgKHN0YXJ0QnV0dG9uKSBzdGFydEJ1dHRvbi5jbGljaygpOwp9LCB7IG9uY2U6IHRydWUgfSk7Cjwvc2NyaXB0PgoKCjxzY3JpcHQgaWQ9ImhweS1nYW1lLXByb3RlY3Rpb24iPgooKCkgPT4gewogIC8vIFBlcmxpbmR1bmdhbiByaW5nYW4ga2h1c3VzIGRva3VtZW4gZ2FtZSBkaSBkYWxhbSBpZnJhbWUuCiAgLy8gVGlkYWsgbWVtYmxva2lyIHBvaW50ZXIvdG91Y2gsIHNlbGVrc2kgaW5wdXQsIGF0YXUgdG9tYm9sIGdhbWVwbGF5LgogIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ2NvbnRleHRtZW51JywgZXZlbnQgPT4gewogICAgZXZlbnQucHJldmVudERlZmF1bHQoKTsKICB9LCB0cnVlKTsKCiAgZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsIGV2ZW50ID0+IHsKICAgIGNvbnN0IGtleSA9IChldmVudC5rZXkgfHwgJycpLnRvTG93ZXJDYXNlKCk7CiAgICBjb25zdCBkZXZ0b29sc1Nob3J0Y3V0ID0KICAgICAga2V5ID09PSAnZjEyJyB8fAogICAgICAoZXZlbnQuY3RybEtleSAmJiBldmVudC5zaGlmdEtleSAmJiBbJ2knLCAnaicsICdjJ10uaW5jbHVkZXMoa2V5KSkgfHwKICAgICAgKGV2ZW50Lm1ldGFLZXkgJiYgZXZlbnQuYWx0S2V5ICYmIFsnaScsICdqJywgJ2MnXS5pbmNsdWRlcyhrZXkpKTsKICAgIGNvbnN0IHJlc3RyaWN0ZWRTaG9ydGN1dCA9CiAgICAgICgoZXZlbnQuY3RybEtleSB8fCBldmVudC5tZXRhS2V5KSAmJiBbJ3UnLCAncyddLmluY2x1ZGVzKGtleSkpOwoKICAgIGlmIChkZXZ0b29sc1Nob3J0Y3V0IHx8IHJlc3RyaWN0ZWRTaG9ydGN1dCkgewogICAgICBldmVudC5wcmV2ZW50RGVmYXVsdCgpOwogICAgICBldmVudC5zdG9wUHJvcGFnYXRpb24oKTsKICAgIH0KICB9LCB0cnVlKTsKfSkoKTsKPC9zY3JpcHQ+Cgo8L2JvZHk+CjwvaHRtbD4KICAgIDwhLS0gU2VjdXJlZCBieSBIcHkgR2hhbmRoaXMgQ29tbXVuaXR5IC0tPgogICAgPG1ldGEgbmFtZT0iY29udGFjdDpvcmdhbml6YXRpb24iIGNvbnRlbnQ9IlByaXZhdGUgT3JnYW5pemF0aW9uIj4KICAgIDxtZXRhIG5hbWU9ImNvbnRhY3Q6bmFtZSIgY29udGVudD0iSGFwcHkgR2hhbmRoaXMgQ29tbXVuaXR5Ij4KICAgIDxtZXRhIG5hbWU9ImNvbnRhY3Q6ZW1haWwiIGNvbnRlbnQ9Inh4eHh4eEB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4Lnh4eCI+CiAgICA8bWV0YSBuYW1lPSJjb250YWN0OnBob25lIiBjb250ZW50PSIrWFhYWFhYWFhYWFhYIj4KICAgIDxtZXRhIG5hbWU9ImNvbnRhY3Q6Y291bnRyeSIgY29udGVudD0iSGlkZGVuIj4KICAgIDxtZXRhIG5hbWU9ImNvbnRhY3Q6Y2l0eSIgY29udGVudD0iSGlkZGVuIj4KICAgIDxtZXRhIG5hbWU9ImNvbnRhY3Q6d2Vic2l0ZSIgY29udGVudD0iSGlkZGVuIj4KCiAgICA8IS0tIMKpIEhweSBHaGFuZGhpcyDigKIgQWxsIFJpZ2h0cyBSZXNlcnZlZCAtLT4KICAgIDxtZXRhIG5hbWU9ImNvbnRhY3Q6dmlzaWJpbGl0eSIgY29udGVudD0icHJpdmF0ZSI+CiAgICA8bWV0YSBuYW1lPSJjb250YWN0OmRpc2Nsb3N1cmUiIGNvbnRlbnQ9InJlc3RyaWN0ZWQiPgo8L2hlYWQ+Cg==';
+  let loaded = false;
+  let idleTimer = null;
+  // Secured by Hpy Ghandhis Community
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  const idleDelay = isTouchDevice ? 4000 : 2200;
 
-const record =
-document.createElement('div');
+  function showLauncher() {
+    launcher.classList.remove('hpy-idle');
+    if (idleTimer) window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(() => {
+      if (!overlay.classList.contains('open')) {
+        launcher.classList.add('hpy-idle');
+      }
+    }, idleDelay);
+  }
 
-record.innerText =
-'🔥 NEW RECORD!';
+  // Secured by Hpy Ghandhis Community
+  // Secured by Hpy Ghandhis Community
+  ['pointermove', 'mousemove', 'touchstart'].forEach(type => {
+    document.addEventListener(type, showLauncher, { passive:true });
+  });
+  showLauncher();
 
-record.style.position =
-'fixed';
-
-record.style.top =
-'20px';
-
-record.style.left =
-'50%';
-
-record.style.transform =
-'translateX(-50%)';
-
-record.style.padding =
-'12px 20px';
-
-record.style.borderRadius =
-'15px';
-
-record.style.background =
-'#ff6600';
-
-record.style.color =
-'#fff';
-
-record.style.fontWeight =
-'bold';
-
-record.style.zIndex =
-'99999';
-
-document.body.appendChild(record);
-
-setTimeout(()=>{
-
-record.remove();
-
-},2500);
-
-}
-
+  function openGame() {
+    if (idleTimer) window.clearTimeout(idleTimer);
+    launcher.classList.remove('hpy-idle');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (!loaded) {
+      frame.srcdoc = atob(encodedGame);
+      loaded = true;
+    }
+  }
+  function closeGame() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    // Secured by Hpy Ghandhis Community
+    frame.srcdoc = '';
+    loaded = false;
+    showLauncher();
+  }
+  launcher.addEventListener('click', openGame);
+  close.addEventListener('click', closeGame);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && overlay.classList.contains('open')) closeGame();
+  });
+})();
 </script>
 
 </body>
 </html>
-
-<head>
- <head>
-    <meta charset="UTF-8">
-
     <!-- Secured by Hpy Ghandhis Community -->
     <meta name="contact:organization" content="Private Organization">
     <meta name="contact:name" content="Happy Ghandhis Community">
